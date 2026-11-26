@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rubén Romero #71 | Moto2 European Championship</title>
+<title>Rubén Romero Arias #71 | Moto2 European Championship</title>
 <meta name="description" content="Rubén Romero, piloto valenciano con el dorsal 71 en el Moto2 European Championship con SF Racing.">
 <style>
   :root{
@@ -100,6 +100,50 @@
 
   footer{padding:40px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  /* additions v2 */
+  .hero{background:linear-gradient(90deg,var(--bg) 35%,rgba(5,5,5,.2) 70%,rgba(5,5,5,.6)),url(images/hero.jpg) right 20%/auto 130% no-repeat,var(--bg)}
+  @media(max-width:860px){.hero{background:linear-gradient(0deg,var(--bg) 25%,rgba(5,5,5,.55)),url(images/hero.jpg) center/cover no-repeat}}
+  .hero .fullname{font-size:.85rem;letter-spacing:.3em;color:var(--muted);margin-top:-4px;margin-bottom:14px}
+  .photo{width:100%;display:block;object-fit:cover}
+  .about .photo{aspect-ratio:4/5;margin-bottom:24px}
+  blockquote{border-left:3px solid var(--red);padding:6px 0 6px 20px;margin:28px 0;font-size:1.25rem;font-weight:700}
+  details{margin-top:8px;border-top:1px solid var(--line);padding-top:16px}
+  summary{cursor:pointer;letter-spacing:.2em;font-size:.75rem;color:var(--red);font-weight:700}
+  details p{margin-top:14px}
+  .early{display:grid;grid-template-columns:1fr 280px;gap:32px;margin-top:40px;align-items:center}
+  .early ul{list-style:none;border-left:2px solid var(--line)}
+  .early li{padding:10px 0 10px 24px;position:relative;color:#d0ced3}
+  .early li::before{content:"";position:absolute;left:-6px;top:18px;width:10px;height:10px;background:var(--red)}
+  .early li b{color:#fff;margin-right:12px}
+  .early img{aspect-ratio:1;border:1px solid var(--line)}
+  @media(max-width:760px){.early{grid-template-columns:1fr}}
+  .jgp{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .jgp p{color:#d0ced3;margin-bottom:16px}
+  .jgp img{aspect-ratio:4/5}
+  @media(max-width:860px){.jgp{grid-template-columns:1fr}}
+  .social{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .social .card{background:var(--card);border:1px solid var(--line);padding:32px}
+  .social h3{font-size:.8rem;letter-spacing:.25em;color:var(--muted);margin-bottom:18px;font-weight:600}
+  .social .row{display:flex;gap:32px}
+  .social b{display:block;font-size:2.4rem;font-weight:900;line-height:1.1}
+  .social span{font-size:.7rem;letter-spacing:.15em;color:var(--muted)}
+  @media(max-width:860px){.social{grid-template-columns:1fr}}
+  .gallery img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .gallery img:nth-child(1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+  .tiers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .tier{background:var(--card);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column}
+  .tier .lvl{font-size:.7rem;letter-spacing:.25em;color:var(--muted)}
+  .tier .pct{font-size:2.4rem;font-weight:900;color:var(--red);line-height:1.1;margin:4px 0 12px}
+  .tier .bar{height:6px;background:rgba(255,255,255,.08);margin-bottom:18px}
+  .tier .bar i{display:block;height:100%;background:var(--red)}
+  .tier ul{list-style:none;font-size:.85rem;color:#d0ced3}
+  .tier li{padding:6px 0;border-top:1px solid var(--line)}
+  .tier.top{border-color:var(--red);background:linear-gradient(180deg,rgba(240,32,27,.15),var(--card))}
+  @media(max-width:1000px){.tiers{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.tiers{grid-template-columns:1fr}}
+  .brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+  .brands span{border:1px solid var(--line);padding:16px 24px;font-weight:800;letter-spacing:.15em;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -110,6 +154,7 @@
     <li><a href="#piloto">Piloto</a></li>
     <li><a href="#trayectoria">Trayectoria</a></li>
     <li><a href="#calendario">Calendario</a></li>
+    <li><a href="#redes">Redes</a></li>
     <li><a href="#galeria">Galería</a></li>
     <li><a href="#patrocinadores">Patrocinadores</a></li>
     <li><a href="#contacto">Contacto</a></li>
@@ -121,6 +166,7 @@
   <div class="wrap">
     <div class="eyebrow">Moto2 European Championship</div>
     <h1>RUBÉN<br>ROMERO <span class="dorsal">#71</span></h1>
+    <p class="fullname">RUBÉN ROMERO ARIAS · VALENCIA · @71RUBENROMERO</p>
     <p class="claim">PRECISIÓN. VELOCIDAD. DETERMINACIÓN.</p>
     <a class="btn" href="#piloto">DESCUBRE MÁS</a>
   </div>
@@ -134,9 +180,17 @@
       <p>Rubén Romero (Valencia, 2007) llega al Campeonato de Europa de Moto2 tras una progresión construida paso a paso por las categorías de promoción. Sus inicios en la Hawkers Cup dieron paso a PreMoto3 y, posteriormente, a la Stock 600 del ESBK, donde afrontó por primera vez el salto a una moto de mayor cilindrada y exigencia.</p>
       <p>Los resultados llegaron en el Campeonato de Europa de 600, con sus primeros podios en una categoría de alto nivel competitivo.</p>
       <p>En 2026 debuta en el Moto2 European Championship con el dorsal 71, integrado en la estructura del SF Racing y a los mandos de una Kalex. Afronta la temporada como un año de adaptación y aprendizaje: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia en la categoría.</p>
+      <blockquote>“Me siento preparado y entusiasmado para afrontar estos nuevos retos.”</blockquote>
+      <details>
+        <summary>LEER SU HISTORIA</summary>
+        <p>Nací el 2 de diciembre de 2007 en Valencia, ciudad considerada cuna del motociclismo español. La afición me llega de la pasión de mi padre por el motor: a los dos años ya me subí a una minimoto. Desde entonces su pasión se convirtió en la mía, y lo que empezó como diversión de fin de semana se ha convertido en mi proyecto de futuro y de vida.</p>
+        <p>Empezamos por los circuitos más pequeños de mi ciudad, alargando poco a poco los trayectos hacia circuitos más grandes. En 2017 disputé mi primer campeonato, pasando por el de la Comunidad Valenciana y el de España (ESBK) hasta llegar al de Europa (FIM JuniorGP), en el que compito actualmente.</p>
+        <p>El objetivo es hacerlo lo mejor posible en Moto2, seguir creciendo como piloto y adaptarme al máximo nivel, buscando además disputar alguna wild card y aprovechar cada oportunidad para demostrar mi potencial.</p>
+        <p>Este reto no sería posible sin las entidades y personas que confían en mí y en mi talento. Te invito a conocerme y a trabajar juntos.</p>
+      </details>
     </div>
     <div>
-      <div class="ph">Foto piloto</div>
+      <img class="photo" src="images/about.jpg" alt="Rubén Romero, retrato">
       <div class="facts">
         <div><small>EQUIPO</small><strong>SF Racing</strong></div>
         <div><small>MOTO</small><strong>Kalex</strong></div>
@@ -182,12 +236,35 @@
       <div class="stats"><div><b>1</b><span>POLES</span></div><div><b>1</b><span>PODIOS</span></div><div><b>0</b><span>VICTORIAS</span></div></div>
     </article>
   </div>
+  <div class="early">
+    <ul>
+      <li><b>2023</b>Campeonato de España (ESBK) · Stock 600</li>
+      <li><b>2022</b>Campeonato de España (ESBK) · PreMoto3 (3 carreras)</li>
+      <li><b>2021</b>Campeonato de España (ESBK) · PreMoto3 · Campeonato Valenciano de Metrakit</li>
+      <li><b>2019</b>Copa de promoción Hawkers</li>
+      <li><b>2017</b>Primer campeonato</li>
+      <li><b>2 años</b>Su primera minimoto</li>
+    </ul>
+    <img class="photo" src="images/inicios.jpg" alt="Rubén de niño en motocross">
+  </div>
+</div></section>
+
+<section id="juniorgp"><div class="wrap">
+  <div class="sec-label">JuniorGP</div>
+  <h2>Camino a la élite</h2>
+  <div class="jgp">
+    <div>
+      <p>El FIM JuniorGP es un campeonato internacional de motociclismo que forma parte del programa Road to MotoGP. Reúne a jóvenes pilotos de todo el mundo en las categorías de Moto3, European Talent Cup, Moto2 y Stock600, y es considerado una plataforma clave para llegar al Mundial de MotoGP.</p>
+      <p>Ofrece alta visibilidad de marca en circuitos, motos y equipamiento técnico. Asociarse con Rubén Romero Arias permite vincular la marca a valores de superación, velocidad e innovación.</p>
+    </div>
+    <img class="photo" src="images/portrait.jpg" alt="Rubén Romero con el mono de SF Racing">
+  </div>
 </div></section>
 
 <section id="calendario"><div class="wrap">
   <div class="sec-label">03 / Calendario 2026</div>
   <h2>Temporada 2026</h2>
-  <p class="lead">Este es el calendario 2026 de Rubén. Provisional, según el MotoJunior FIM World Championship.</p>
+  <p class="lead">Este es el calendario 2026 de Rubén. Siete citas del FIM JuniorGP por España, Portugal, Francia e Italia.</p>
   <div class="status"><span>7 / 7 CARRERAS</span><span class="pill">TEMPORADA FINALIZADA</span></div>
   <div class="races">
     <div class="race"><span class="done">✓ DISPUTADA</span><div class="n">01</div><div class="d">24 MAY</div><div class="c">🇪🇸 Circuit Barcelona-Catalunya</div></div>
@@ -206,23 +283,46 @@
   </div>
 </div></section>
 
+<section id="redes"><div class="wrap">
+  <div class="sec-label">Redes sociales</div>
+  <h2>Cifras y alcance</h2>
+  <div class="social">
+    <div class="card"><h3>TIKTOK · @71RUBENROMERO</h3><div class="row"><div><b>+2,7K</b><span>SEGUIDORES</span></div><div><b>+900K</b><span>VISUALIZACIONES</span></div></div></div>
+    <div class="card"><h3>INSTAGRAM · @71RUBENROMERO</h3><div class="row"><div><b>+2,2K</b><span>SEGUIDORES</span></div><div><b>+50K</b><span>VISUALIZ. / MES</span></div></div></div>
+    <div class="card"><h3>JUNIORGP</h3><div class="row"><div><b>+210K</b><span>SEGUIDORES</span></div><div><b>+350K</b><span>VISUALIZ. / FIN DE SEMANA</span></div></div></div>
+  </div>
+</div></section>
+
 <section id="galeria"><div class="wrap">
   <div class="sec-label">04 / Galería</div>
   <h2>En movimiento</h2>
   <div class="gallery">
-    <div class="ph">Foto 01</div><div class="ph">Foto 02</div><div class="ph">Foto 03</div>
-    <div class="ph">Foto 04</div><div class="ph">Foto 05</div><div class="ph">Foto 06</div>
+    <img src="images/gallery/01.jpg" alt="Rubén en plena curva" loading="lazy">
+    <img src="images/gallery/03.jpg" alt="Celebración con champán en el podio" loading="lazy">
+    <img src="images/gallery/04.jpg" alt="Podio JuniorGP" loading="lazy">
+    <img src="images/gallery/02.jpg" alt="Rubén junto a la moto, vista cenital" loading="lazy">
+    <img src="images/gallery/05.jpg" alt="Celebración con el equipo" loading="lazy">
+    <img src="images/gallery/06.jpg" alt="Podio Campeonato de España de Superbike" loading="lazy">
   </div>
 </div></section>
 
 <section id="patrocinadores"><div class="wrap">
   <div class="sec-label">05 / Patrocinadores</div>
   <h2>Patrocinadores</h2>
-  <p class="lead">Juntos hacia el futuro.</p>
-  <div class="sponsors">
-    <div class="ph">Logo</div><div class="ph">Logo</div><div class="ph">Logo</div>
-    <div class="ph">Logo</div><div class="ph">Logo</div><div class="ph">Logo</div>
+  <p class="lead">Juntos hacia el futuro. Patrocinio a tu medida: elige el nivel de presencia que mejor encaja con tu marca.</p>
+  <div class="tiers">
+    <div class="tier"><span class="lvl">NIVEL 1</span><span class="pct">15%</span><div class="bar"><i style="width:15%"></i></div><ul>
+      <li>Presencia limitada en el mono</li><li>Presencia limitada en el camión</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
+    <div class="tier"><span class="lvl">NIVEL 2</span><span class="pct">25%</span><div class="bar"><i style="width:25%"></i></div><ul>
+      <li>Presencia limitada en el mono</li><li>Presencia limitada en el camión</li><li>Un post por carrera (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
+    <div class="tier"><span class="lvl">NIVEL 3</span><span class="pct">50%</span><div class="bar"><i style="width:50%"></i></div><ul>
+      <li>Presencia prioritaria en el mono</li><li>Presencia limitada en la moto</li><li>Presencia limitada en el box</li><li>Un post por carrera (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
+    <div class="tier"><span class="lvl">NIVEL 4</span><span class="pct">75%</span><div class="bar"><i style="width:75%"></i></div><ul>
+      <li>Presencia prioritaria en el mono</li><li>Presencia limitada en moto, camión y box</li><li>Un post al mes (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
+    <div class="tier top"><span class="lvl">NIVEL 5</span><span class="pct">100%</span><div class="bar"><i style="width:100%"></i></div><ul>
+      <li>Presencia prioritaria en mono, moto y camión</li><li>Presencia limitada en el box</li><li>Un post al mes (compartido en stories)</li><li>Contenido y publicidad de la marca con el piloto</li><li>Acceso VIP a los eventos del JuniorGP</li><li>Tour exclusivo por paddock y box</li><li>Experiencia VIP en el GP de la Comunitat Valenciana de MotoGP</li></ul></div>
   </div>
+  <div class="brands"><span>SF RACING</span><span>SOLRIMA ECOPRINTER</span><span>TU MARCA AQUÍ</span></div>
 </div></section>
 
 <section id="contacto"><div class="wrap">
@@ -232,7 +332,7 @@
   <div class="contact">
     <div class="links">
       <a href="https://www.instagram.com/71rubenromero" target="_blank" rel="noopener">Instagram <span>→</span></a>
-      <a href="#" target="_blank" rel="noopener">TikTok <span>→</span></a>
+      <a href="https://www.tiktok.com/@71rubenromero" target="_blank" rel="noopener">TikTok <span>→</span></a>
       <a href="mailto:info@rubenromero71.com">Email <span>→</span></a>
     </div>
     <form action="mailto:info@rubenromero71.com" method="post" enctype="text/plain">

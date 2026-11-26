@@ -1,22 +1,45 @@
-# Rubén Romero #71 — Contenuti del sito
+# Rubén Romero Arias #71 — Contenuti del sito
 
-> Fonte: https://ruben-romero-71.vercel.app/ (bozza attuale, novembre 2026).
+> Fonti:
+> - Sito attuale: https://ruben-romero-71.vercel.app/ (novembre 2026)
+> - Dossier "DOSSIER RUBEN ROMERO" (Canva, aprile 2026, 19 pagine)
+>
 > Questo file è la base dei contenuti: si aggiorna qui e poi si riporta in `index.html`.
 > Lingua del sito: spagnolo.
+
+---
+
+## Identità
+
+| Campo              | Valore                                   |
+|--------------------|------------------------------------------|
+| Nome completo      | Rubén Romero Arias                       |
+| Dorsale            | 71                                       |
+| Nascita            | 02/12/2007, Valencia (España)            |
+| Età                | 18 anni (19 dal 2 dicembre 2026)         |
+| Team 2026          | SF Racing                                |
+| Moto 2026          | Kalex (sito) — Yamaha nel dossier ⚠️      |
+| Campionato         | FIM JuniorGP — Campeonato de Europa Moto2 |
+| Social             | @71rubenromero (Instagram, TikTok)       |
+| Email              | info@rubenromero71.com                   |
+
+**Claim:** PRECISIÓN. VELOCIDAD. DETERMINACIÓN.
 
 ---
 
 ## Hero
 
 - **Sopratitolo:** MOTO2 EUROPEAN CHAMPIONSHIP
-- **Nome:** RUBÉN ROMERO
-- **Dorsale:** #71
+- **Nome:** RUBÉN ROMERO · #71
 - **Claim:** PRECISIÓN. VELOCIDAD. DETERMINACIÓN.
 - **Pulsante:** DESCUBRE MÁS → sezione 01
+- **Foto:** `images/hero.jpg` (in moto, saluto, n. 71)
 
 ---
 
 ## 01 / El piloto — ¿Quién es Rubén?
+
+### Testo sito (terza persona)
 
 Rubén Romero (Valencia, 2007) llega al Campeonato de Europa de Moto2 tras una progresión construida paso a paso por las categorías de promoción. Sus inicios en la Hawkers Cup dieron paso a PreMoto3 y, posteriormente, a la Stock 600 del ESBK, donde afrontó por primera vez el salto a una moto de mayor cilindrada y exigencia.
 
@@ -24,12 +47,22 @@ Los resultados llegaron en el Campeonato de Europa de 600, con sus primeros podi
 
 En 2026 debuta en el Moto2 European Championship con el dorsal 71, integrado en la estructura del SF Racing y a los mandos de una Kalex. Afronta la temporada como un año de adaptación y aprendizaje: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia en la categoría.
 
-| Campo        | Valore     |
-|--------------|------------|
-| Equipo       | SF Racing  |
-| Moto         | Kalex      |
-| Nacionalidad | España     |
-| Edad         | 18 años    |
+### Biografia personale (dossier, prima persona)
+
+Nací el 02 de diciembre del 2007 en la ciudad de Valencia. La ciudad es considerada "cuna del motociclismo español", lo que me brindó la ocasión de practicarlo.
+
+En mi caso, la afición me llega desde la pasión de mi padre por el motor, dándome así la oportunidad a los dos años de subirme en una minimoto. Desde entonces su pasión se convirtió en la mía. Lo que empezó por diversión los fines de semana ahora se ha convertido en mi proyecto de futuro y de vida.
+
+Empezamos así por los circuitos más pequeños de mi ciudad, alargando los trayectos hacia ciudades y circuitos más grandes. Hasta que en el año 2017 realicé mi primer campeonato, pasando por el campeonato de la Comunidad Valenciana, el de España (ESBK), llegando al de Europa (FIM JuniorGP), en el que compito actualmente.
+
+El objetivo principal para esta temporada es hacerlo lo mejor posible en la categoría de Moto2, buscando seguir creciendo como piloto y adaptarme al máximo nivel. Además, se trabajará para poder disputar alguna wild card durante el año, aprovechando cada oportunidad para demostrar el potencial y seguir avanzando en mi carrera deportiva.
+
+Me siento "preparado y entusiasmado" para poder afrontar estos nuevos retos. He trabajado mucho esta pretemporada para que todo lo que esté en mi mano salga lo mejor posible.
+
+Por último, este reto no podría ser posible sin la ayuda de las entidades y personas físicas que confían en mí y en mi talento. Así que te invito a conocerme y a poder trabajar juntos.
+
+### Dati rapidi
+Equipo: SF Racing · Moto: Kalex · Nacionalidad: España · Edad: 18 años
 
 ---
 
@@ -37,58 +70,95 @@ En 2026 debuta en el Moto2 European Championship con el dorsal 71, integrado en 
 
 *Cada temporada, un escalón. De las categorías de promoción al Moto2 European Championship.*
 
-### 2026 · Moto2 European Championship
-- **Equipo:** SF Racing · **Moto:** Kalex
-- Primera temporada en Moto2. En las tres primeras carreras firma dos pasos a la Q2 y demuestra que puede estar entre los de delante, mientras se adapta a una moto y a un campeonato nuevos.
-- Poles: 0 · Podios: 0 · Victorias: 0
+### Stagioni principali (con statistiche, dal sito)
 
-### 2025 · Stock European Championship
-- **Equipo:** SF Racing
-- Arranca la temporada con una estructura y la cambia a mitad de campeonato. Tras una primera parte difícil se reencuentra consigo mismo y vuelve a ser protagonista, cerrando con un podio en MotorLand Aragón.
-- Poles: 0 · Podios: 1 · Victorias: 0
+**2026 · Moto2 European Championship (FIM JuniorGP)** — SF Racing · Kalex
+Primera temporada en Moto2. En las tres primeras carreras firma dos pasos a la Q2 y demuestra que puede estar entre los de delante, mientras se adapta a una moto y a un campeonato nuevos.
+Poles 0 · Podios 0 · Victorias 0
 
-### 2024 · Stock European Championship
-- **Equipo:** RR71 TEAM
-- Rookie de 16 años con el RR71 TEAM. Crece carrera a carrera, poco a poco, hasta firmar una pole y un podio en su primera temporada en la categoría.
-- Poles: 1 · Podios: 1 · Victorias: 0
+**2025 · Stock European Championship (FIM JuniorGP, Stock600)** — SF Racing
+Arranca la temporada con una estructura y la cambia a mitad de campeonato. Tras una primera parte difícil se reencuentra consigo mismo y vuelve a ser protagonista, cerrando con un podio en MotorLand Aragón.
+Poles 0 · Podios 1 · Victorias 0
+
+**2024 · Stock European Championship (FIM JuniorGP, Stock600)** — RR71 TEAM
+Rookie de 16 años con el RR71 TEAM. Crece carrera a carrera, poco a poco, hasta firmar una pole y un podio en su primera temporada en la categoría.
+Poles 1 · Podios 1 · Victorias 0
+
+### I primi anni (dal dossier)
+
+| Anno | Campionato                                         | Categoria                |
+|------|----------------------------------------------------|--------------------------|
+| 2023 | Campeonato de España (ESBK)                        | Stock 600                |
+| 2022 | Campeonato de España (ESBK)                        | PreMoto3 (3 carreras)    |
+| 2021 | Campeonato de España (ESBK) + Campeonato Valenciano | PreMoto3 + Metrakit     |
+| 2019 | Copa de promoción Hawkers                          | —                        |
+| 2017 | Primer campeonato                                  | —                        |
+| ~2009 | Primera minimoto, a los 2 años                    | —                        |
+
+---
+
+## JuniorGP, camino a la élite (dal dossier)
+
+El FIM JuniorGP es un campeonato internacional de motociclismo que forma parte del programa Road to MotoGP. Reúne a jóvenes pilotos talentosos de todo el mundo en las categorías de Moto3, European Talent Cup, Moto2 y Stock600. Es considerado una plataforma clave para llegar al Mundial de MotoGP.
+
+Ofrece alta visibilidad de marca en circuitos, motos y equipamiento técnico. Asociarse con pilotos como Rubén Romero Arias permite vincular la marca a valores de superación, velocidad e innovación.
 
 ---
 
 ## 03 / Calendario 2026 — Temporada 2026
 
-*Este es el calendario 2026 de Rubén. Provisional, según el MotoJunior FIM World Championship.*
+*Calendario 2026 de Rubén, según el FIM JuniorGP.*
 
 Stato: **7 / 7 carreras — Temporada finalizada**
 
-| #  | Fecha   | Circuito                                   | País              | Estado    |
-|----|---------|--------------------------------------------|-------------------|-----------|
-| 01 | 24 MAY  | Circuit Barcelona-Catalunya                | 🇪🇸 España         | Disputada |
-| 02 | 14 JUN  | Circuito do Estoril                        | 🇵🇹 Portugal       | Disputada |
-| 03 | 05 JUL  | Circuito de Jerez – Ángel Nieto            | 🇪🇸 España         | Disputada |
-| 04 | 26 JUL  | Circuit de Nevers Magny-Cours              | 🇫🇷 Francia        | Disputada |
-| 05 | 06 SEPT | Circuit Ricardo Tormo                      | 🇪🇸 España         | Disputada |
-| 06 | 27 SEPT | MotorLand Aragón                           | 🇪🇸 España         | Disputada |
-| 07 | 18 OCT  | Motor Valley and Emilia-Romagna (Misano)   | 🇮🇹 Italia         | Disputada |
+| #  | Fecha   | Circuito                                 | País        | Estado    |
+|----|---------|------------------------------------------|-------------|-----------|
+| 01 | 24 MAY  | Circuit Barcelona-Catalunya              | 🇪🇸 España   | Disputada |
+| 02 | 14 JUN  | Circuito do Estoril                      | 🇵🇹 Portugal | Disputada |
+| 03 | 05 JUL  | Circuito de Jerez – Ángel Nieto          | 🇪🇸 España   | Disputada |
+| 04 | 26 JUL  | Circuit de Nevers Magny-Cours            | 🇫🇷 Francia  | Disputada |
+| 05 | 06 SEPT | Circuit Ricardo Tormo (Valencia)         | 🇪🇸 España   | Disputada |
+| 06 | 27 SEPT | MotorLand Aragón                         | 🇪🇸 España   | Disputada |
+| 07 | 18 OCT  | Misano – Motor Valley and Emilia-Romagna | 🇮🇹 Italia   | Disputada |
 
-### Numeri chiave
-- **71** — Dorsal
-- **18** — Años
-- **JuniorGP** — Campeonato
-- **Moto2** — Categoría 2026
+Numeri chiave: **71** Dorsal · **18** Años · **JuniorGP** Campeonato · **Moto2** Categoría 2026
+
+---
+
+## Redes sociales — Cifras (dal dossier, aprile 2026)
+
+**Rubén Romero**
+- TikTok @71rubenromero: +2,7K seguidores · +900K visualizaciones
+- Instagram @71rubenromero: +2,2K seguidores · +50K visualizaciones / mes
+
+**JuniorGP**
+- +210K seguidores
+- +350K visualizaciones / fin de semana
+- Canali: Instagram, YouTube, TikTok
 
 ---
 
 ## 04 / Galería — En movimiento
 
-6 foto (sul sito attuale: `/images/gallery/01.jpg` … `06.jpg`).
+Foto estratte dal dossier (`images/gallery/01.jpg` … `06.jpg`): piega in pista, vista dall'alto, champagne sul podio, podio JuniorGP con tabella n. 2, festa con il team, podio ESBK. Da completare con le foto del WeTransfer.
+
+- [ ] Confermare che in tutte le foto ci sia Rubén (es. champagne, podio ESBK)
 
 ---
 
-## 05 / Patrocinadores
+## 05 / Patrocinio a tu medida (dal dossier)
 
 *Juntos hacia el futuro.*
 
-6 loghi segnaposto (`sponsor-1.svg` … `sponsor-6.svg`) — da sostituire con i loghi reali.
+| Livello | Quota | Cosa include |
+|---------|-------|--------------|
+| Nivel 1 | 15%  | Presencia limitada en el mono · Presencia limitada en el camión · Invitaciones para los eventos del JuniorGP |
+| Nivel 2 | 25%  | Presencia limitada en el mono · Presencia limitada en el camión · Un post en redes por carrera (compartido en stories) · Invitaciones JuniorGP |
+| Nivel 3 | 50%  | Presencia prioritaria en el mono · Presencia limitada en la moto · Presencia limitada en el box · Un post en redes por carrera (stories) · Invitaciones JuniorGP |
+| Nivel 4 | 75%  | Presencia prioritaria en el mono · Presencia limitada en la moto, el camión y el box · Un post en redes al mes (stories) · Invitaciones JuniorGP |
+| Nivel 5 | 100% | Presencia prioritaria en el mono, la moto y el camión · Presencia limitada en el box · Un post en redes al mes (stories) · Contenido de redes y/o publicidad de la marca con el piloto · Acceso VIP y exclusivo a los eventos del JuniorGP · Tour exclusivo por el paddock y el box · Experiencia VIP en el Gran Premio de la Comunitat Valenciana de MotoGP |
+
+Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecoprinter**, loghi **JuniorGP** e **R7Z**.
 
 ---
 
@@ -96,18 +166,30 @@ Stato: **7 / 7 carreras — Temporada finalizada**
 
 *Para colaboraciones, patrocinios y prensa.*
 
-- **Instagram:** https://www.instagram.com/71rubenromero
-- **TikTok:** link da definire (ora punta a tiktok.com)
-- **Email:** info@rubenromero71.com
-- **Modulo:** Nombre · Email · Mensaje · ENVIAR
+- Instagram: https://www.instagram.com/71rubenromero
+- TikTok: https://www.tiktok.com/@71rubenromero
+- Email: info@rubenromero71.com
+- Modulo: Nombre · Email · Mensaje · ENVIAR
+
+---
+
+## Identità visiva
+
+- **Sito attuale:** nero #050505, rosso #f0201b, accenti viola, font Inter.
+- **Dossier:** nero + verde fluo, titoli in font largo/espanso con contorno, motivo a barre oblique "///".
+- Moto e tuta: rosso/bianco; casco verde/viola.
 
 ---
 
 ## Note / da fare
 
-- [ ] Integrare i contenuti dal nuovo documento in arrivo
-- [ ] Verificare i dati 2026 (testo "tre prime gare" vs stagione finita 7/7)
-- [ ] Inserire foto reali (hero, about, timeline, galleria)
-- [ ] Loghi sponsor reali
-- [ ] Link TikTok corretto
-- [ ] Collegare il modulo contatti a un servizio di invio
+- [ ] ⚠️ Moto 2026: **Kalex** (sito) o **Yamaha** (scheda pilota nel dossier)?
+- [ ] ⚠️ Testo 2026 ("tre prime gare") da aggiornare a fine stagione 7/7, con risultati e statistiche finali
+- [ ] ⚠️ Nel dossier la mappa è intitolata "Calendario 2025": confermare che i circuiti coincidano con il 2026
+- [ ] Decidere colore principale: rosso (sito) o verde fluo (dossier)
+- [ ] Biografia: usare la versione in prima persona, in terza o entrambe?
+- [ ] Wild card 2026: ce ne sono state?
+- [ ] Aggiornare i numeri social (dati di aprile 2026)
+- [ ] Loghi sponsor reali in alta risoluzione (SOLRIMA, SF Racing, R7Z…)
+- [ ] Collegare il modulo contatti a un servizio di invio (es. Formspree)
+- [ ] Logo RR71 / R7Z in vettoriale
