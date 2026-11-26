@@ -140,9 +140,8 @@ Numeri chiave: **71** Dorsal · **18** Años · **JuniorGP** Campeonato · **Mot
 
 ## 04 / Galería — En movimiento
 
-Foto estratte dal dossier (`images/gallery/01.jpg` … `06.jpg`): piega in pista, vista dall'alto, champagne sul podio, podio JuniorGP con tabella n. 2, festa con il team, podio ESBK. Da completare con le foto del WeTransfer.
+Foto dal WeTransfer (68 foto, novembre 2026), ottimizzate per il web: `images/hero.jpg` (IMG_0597), `images/portrait.jpg` (IMG_8687) e galleria `images/gallery/01…09.jpg` = IMG_0366, IMG_4089, IMG_0618, IMG_8687, IMG_6530, IMG_4180, IMG_0617, IMG_9574, IMG_5851. `about.jpg` e `inicios.jpg` vengono dal dossier.
 
-- [ ] Confermare che in tutte le foto ci sia Rubén (es. champagne, podio ESBK)
 
 ---
 
@@ -183,7 +182,7 @@ Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecopri
 
 ## Note / da fare
 
-- [ ] ⚠️ Moto 2026: **Kalex** (sito) o **Yamaha** (scheda pilota nel dossier)?
+- [ ] ⚠️ Moto 2026: **Kalex** (sito) o **Yamaha** (scheda pilota nel dossier)? Dalle foto la Yamaha sembra la moto Stock600 2024–2025.
 - [ ] ⚠️ Testo 2026 ("tre prime gare") da aggiornare a fine stagione 7/7, con risultati e statistiche finali
 - [ ] ⚠️ Nel dossier la mappa è intitolata "Calendario 2025": confermare che i circuiti coincidano con il 2026
 - [ ] Decidere colore principale: rosso (sito) o verde fluo (dossier)
