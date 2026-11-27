@@ -73,14 +73,18 @@ Equipo: SF Racing · Moto: Kalex · Nacionalidad: España · Edad: 18 años
 ### Stagioni principali (con statistiche, dal sito)
 
 **2026 · Moto2 European Championship (FIM JuniorGP)** — SF Racing · Kalex
-Primera temporada en Moto2. En las tres primeras carreras firma dos pasos a la Q2 y demuestra que puede estar entre los de delante, mientras se adapta a una moto y a un campeonato nuevos.
-Poles 0 · Podios 0 · Victorias 0
+Primera temporada en Moto2: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia. El mejor fin de semana llegó en MotorLand Aragón, donde terminó 7º en la segunda carrera tras ser protagonista de la lucha en el grupo que peleaba por el podio en las últimas vueltas, llegando a marcar en dos ocasiones la vuelta más rápida.
+Mejor resultado 7º · 21 puntos · 5 carreras en puntos
+Foto: `images/temporadas/2026.jpg`
 
-**2025 · Stock European Championship (FIM JuniorGP, Stock600)** — SF Racing
+Risultati 2026 (fonte: Wikipedia "2026 Moto2 European Championship", MCNews): Catalunya Ret / 14 · Estoril 15 / 20 · Jerez Ret · Magny-Cours 22 / 21 · Valencia 10 · Aragón 13 / 7 · Misano: non presente (WD). 21 punti.
+⚠️ Giro veloce: il giro più veloce ufficiale di Aragón gara 2 è di Milan Pawelec (1:51.514), quello di gara 1 di Harrison Voight. La frase sui "due giri più veloci" va confermata con l'analisi giro per giro.
+
+**2025 · Stock European Championship (FIM JuniorGP, Stock600)** — SF Racing · foto `images/temporadas/2025.jpg`
 Arranca la temporada con una estructura y la cambia a mitad de campeonato. Tras una primera parte difícil se reencuentra consigo mismo y vuelve a ser protagonista, cerrando con un podio en MotorLand Aragón.
 Poles 0 · Podios 1 · Victorias 0
 
-**2024 · Stock European Championship (FIM JuniorGP, Stock600)** — RR71 TEAM
+**2024 · Stock European Championship (FIM JuniorGP, Stock600)** — RR71 TEAM · foto `images/temporadas/2024.jpg`
 Rookie de 16 años con el RR71 TEAM. Crece carrera a carrera, poco a poco, hasta firmar una pole y un podio en su primera temporada en la categoría.
 Poles 1 · Podios 1 · Victorias 0
 
@@ -157,6 +161,8 @@ Foto dal WeTransfer (68 foto, novembre 2026), ottimizzate per il web: `images/he
 | Nivel 4 | 75%  | Presencia prioritaria en el mono · Presencia limitada en la moto, el camión y el box · Un post en redes al mes (stories) · Invitaciones JuniorGP |
 | Nivel 5 | 100% | Presencia prioritaria en el mono, la moto y el camión · Presencia limitada en el box · Un post en redes al mes (stories) · Contenido de redes y/o publicidad de la marca con el piloto · Acceso VIP y exclusivo a los eventos del JuniorGP · Tour exclusivo por el paddock y el box · Experiencia VIP en el Gran Premio de la Comunitat Valenciana de MotoGP |
 
+Sul sito: selettore 15/25/50/75/100% con le tavole reali del dossier (`images/sponsor/nivel-XX.jpg`, cerchi verdi = posizione del logo) + foto di mono, moto, box e paddock.
+
 Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecoprinter**, loghi **JuniorGP** e **R7Z**.
 
 ---
@@ -183,7 +189,8 @@ Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecopri
 ## Note / da fare
 
 - [ ] ⚠️ Moto 2026: **Kalex** (sito) o **Yamaha** (scheda pilota nel dossier)? Dalle foto la Yamaha sembra la moto Stock600 2024–2025.
-- [ ] ⚠️ Testo 2026 ("tre prime gare") da aggiornare a fine stagione 7/7, con risultati e statistiche finali
+- [ ] ⚠️ Misano 2026: Rubén non risulta in gara (WD) ma il calendario la segna come "Disputada"
+- [ ] Foto per gli anni 2017–2023 dal Facebook di Tony Romero Pelaez
 - [ ] ⚠️ Nel dossier la mappa è intitolata "Calendario 2025": confermare che i circuiti coincidano con il 2026
 - [ ] Decidere colore principale: rosso (sito) o verde fluo (dossier)
 - [ ] Biografia: usare la versione in prima persona, in terza o entrambe?

@@ -144,6 +144,47 @@
   @media(max-width:600px){.tiers{grid-template-columns:1fr}}
   .brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
   .brands span{border:1px solid var(--line);padding:16px 24px;font-weight:800;letter-spacing:.15em;font-size:.85rem}
+
+  /* v3: season photos + sponsor viewer */
+  .season{grid-template-columns:220px 1fr auto;padding:0;overflow:hidden}
+  .season .pic{position:relative;align-self:stretch;min-height:240px}
+  .season .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .season .pic .year{position:absolute;left:16px;bottom:10px;font-size:3rem;text-shadow:0 2px 18px rgba(0,0,0,.7)}
+  .season .txt{padding:32px 0}
+  .season .stats{padding-right:32px}
+  .season .stats b{font-size:1.7rem}
+  .season .hl{display:inline-block;margin-top:14px;background:rgba(240,32,27,.14);border:1px solid rgba(240,32,27,.5);padding:6px 12px;font-size:.8rem;font-weight:700;letter-spacing:.05em}
+  @media(max-width:860px){.season{grid-template-columns:1fr}.season .pic{min-height:0;aspect-ratio:16/10}.season .txt{padding:0 24px}.season .stats{padding:0 24px 28px}}
+
+  .spv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0;border:1px solid var(--line);background:var(--card)}
+  .spv-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+  .spv-tabs button{background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);padding:18px 8px;font:inherit;font-weight:900;font-size:clamp(1.1rem,2.4vw,1.8rem);letter-spacing:0;cursor:pointer;position:relative;min-height:44px}
+  .spv-tabs button:last-child{border-right:0}
+  .spv-tabs button small{display:block;font-size:.62rem;letter-spacing:.2em;font-weight:700}
+  .spv-tabs button[aria-selected=true]{color:#fff;background:rgba(240,32,27,.12)}
+  .spv-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--red)}
+  .spv-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+  .spv-img{position:relative;background:#000;aspect-ratio:16/9}
+  .spv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+  .spv-info{padding:32px;display:flex;flex-direction:column;gap:18px}
+  .spv-info .big{font-size:3.4rem;font-weight:900;color:var(--red);line-height:1}
+  .spv-info .bar{height:6px;background:rgba(255,255,255,.08)}
+  .spv-info .bar i{display:block;height:100%;background:var(--red);transition:width .4s}
+  .spv-info ul{list-style:none;font-size:.92rem;color:#d9d7db}
+  .spv-info li{padding:9px 0 9px 28px;border-top:1px solid var(--line);position:relative}
+  .spv-info li::before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:900}
+  .spv-info li b{color:#fff}
+  .spv-note{font-size:.78rem;color:var(--muted)}
+  @media(max-width:900px){.spv{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){.spv-img img,.spv-info .bar i{transition:none}}
+  .where{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:40px}
+  .where figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line)}
+  .where img{width:100%;height:100%;object-fit:cover}
+  .where figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:800;letter-spacing:.12em;font-size:.8rem}
+  @media(max-width:760px){.where{grid-template-columns:1fr 1fr}}
+  .social .row{flex-wrap:wrap;gap:20px 32px}
+  @media(max-width:600px){.social b{font-size:2rem}}
+  html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -209,17 +250,18 @@
   <p class="lead">Cada temporada, un escalón. De las categorías de promoción al Moto2 European Championship.</p>
   <div class="tl">
     <article class="season">
-      <div class="year">2026</div>
-      <div>
+      <div class="pic"><img src="images/temporadas/2026.jpg" alt="Rubén Romero en la temporada 2026" loading="lazy"><div class="year">2026</div></div>
+      <div class="txt">
         <h3>Moto2 European Championship</h3>
         <div class="meta">SF Racing · Kalex</div>
-        <p>Primera temporada en Moto2. En las tres primeras carreras firma dos pasos a la Q2 y demuestra que puede estar entre los de delante, mientras se adapta a una moto y a un campeonato nuevos.</p>
+        <p>Primera temporada en Moto2: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia. El mejor fin de semana llegó en MotorLand Aragón, donde terminó 7º en la segunda carrera tras ser protagonista de la lucha en el grupo que peleaba por el podio en las últimas vueltas, llegando a marcar en dos ocasiones la vuelta más rápida.</p>
+        <span class="hl">Mejor fin de semana · Aragón · 7º</span>
       </div>
-      <div class="stats"><div><b>0</b><span>POLES</span></div><div><b>0</b><span>PODIOS</span></div><div><b>0</b><span>VICTORIAS</span></div></div>
+      <div class="stats"><div><b>7º</b><span>MEJOR RESULTADO</span></div><div><b>21</b><span>PUNTOS</span></div><div><b>5</b><span>CARRERAS EN PUNTOS</span></div></div>
     </article>
     <article class="season">
-      <div class="year">2025</div>
-      <div>
+      <div class="pic"><img src="images/temporadas/2025.jpg" alt="Rubén Romero en la temporada 2025" loading="lazy"><div class="year">2025</div></div>
+      <div class="txt">
         <h3>Stock European Championship</h3>
         <div class="meta">SF Racing</div>
         <p>Arranca la temporada con una estructura y la cambia a mitad de campeonato. Tras una primera parte difícil se reencuentra consigo mismo y vuelve a ser protagonista, cerrando con un podio en MotorLand Aragón.</p>
@@ -227,8 +269,8 @@
       <div class="stats"><div><b>0</b><span>POLES</span></div><div><b>1</b><span>PODIOS</span></div><div><b>0</b><span>VICTORIAS</span></div></div>
     </article>
     <article class="season">
-      <div class="year">2024</div>
-      <div>
+      <div class="pic"><img src="images/temporadas/2024.jpg" alt="Rubén Romero en la temporada 2024" loading="lazy"><div class="year">2024</div></div>
+      <div class="txt">
         <h3>Stock European Championship</h3>
         <div class="meta">RR71 TEAM</div>
         <p>Rookie de 16 años con el RR71 TEAM. Crece carrera a carrera, poco a poco, hasta firmar una pole y un podio en su primera temporada en la categoría.</p>
@@ -312,18 +354,28 @@
 <section id="patrocinadores"><div class="wrap">
   <div class="sec-label">05 / Patrocinadores</div>
   <h2>Patrocinadores</h2>
-  <p class="lead">Juntos hacia el futuro. Patrocinio a tu medida: elige el nivel de presencia que mejor encaja con tu marca.</p>
-  <div class="tiers">
-    <div class="tier"><span class="lvl">NIVEL 1</span><span class="pct">15%</span><div class="bar"><i style="width:15%"></i></div><ul>
-      <li>Presencia limitada en el mono</li><li>Presencia limitada en el camión</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
-    <div class="tier"><span class="lvl">NIVEL 2</span><span class="pct">25%</span><div class="bar"><i style="width:25%"></i></div><ul>
-      <li>Presencia limitada en el mono</li><li>Presencia limitada en el camión</li><li>Un post por carrera (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
-    <div class="tier"><span class="lvl">NIVEL 3</span><span class="pct">50%</span><div class="bar"><i style="width:50%"></i></div><ul>
-      <li>Presencia prioritaria en el mono</li><li>Presencia limitada en la moto</li><li>Presencia limitada en el box</li><li>Un post por carrera (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
-    <div class="tier"><span class="lvl">NIVEL 4</span><span class="pct">75%</span><div class="bar"><i style="width:75%"></i></div><ul>
-      <li>Presencia prioritaria en el mono</li><li>Presencia limitada en moto, camión y box</li><li>Un post al mes (compartido en stories)</li><li>Invitaciones a eventos del JuniorGP</li></ul></div>
-    <div class="tier top"><span class="lvl">NIVEL 5</span><span class="pct">100%</span><div class="bar"><i style="width:100%"></i></div><ul>
-      <li>Presencia prioritaria en mono, moto y camión</li><li>Presencia limitada en el box</li><li>Un post al mes (compartido en stories)</li><li>Contenido y publicidad de la marca con el piloto</li><li>Acceso VIP a los eventos del JuniorGP</li><li>Tour exclusivo por paddock y box</li><li>Experiencia VIP en el GP de la Comunitat Valenciana de MotoGP</li></ul></div>
+  <p class="lead">Juntos hacia el futuro. Patrocinio a tu medida: elige el nivel y mira dónde aparecerá tu marca en el mono, la moto, el camión, el box y las redes de Rubén.</p>
+  <div class="spv">
+    <div class="spv-tabs" role="tablist" aria-label="Niveles de patrocinio">
+      <button role="tab" id="t15" aria-selected="false" data-n="15">15%<small>NIVEL 1</small></button>
+      <button role="tab" id="t25" aria-selected="false" data-n="25">25%<small>NIVEL 2</small></button>
+      <button role="tab" id="t50" aria-selected="false" data-n="50">50%<small>NIVEL 3</small></button>
+      <button role="tab" id="t75" aria-selected="false" data-n="75">75%<small>NIVEL 4</small></button>
+      <button role="tab" id="t100" aria-selected="true" data-n="100">100%<small>NIVEL 5</small></button>
+    </div>
+    <div class="spv-img"><img id="spvImg" src="images/sponsor/nivel-100.jpg" alt="Espacios para la marca en el nivel 100%: mono, moto, camión, box y redes"></div>
+    <div class="spv-info" role="tabpanel" aria-labelledby="t100">
+      <div class="big" id="spvPct">100%</div>
+      <div class="bar"><i id="spvBar" style="width:100%"></i></div>
+      <ul id="spvList"></ul>
+      <p class="spv-note">Los círculos verdes de la imagen marcan dónde va tu logo en cada nivel.</p>
+    </div>
+  </div>
+  <div class="where">
+    <figure><img src="images/portrait.jpg" alt="Mono de Rubén Romero" loading="lazy"><figcaption>MONO</figcaption></figure>
+    <figure><img src="images/gallery/08.jpg" alt="Moto de Rubén Romero" loading="lazy"><figcaption>MOTO</figcaption></figure>
+    <figure><img src="images/sponsor/box.jpg" alt="Rubén en el box del SF Racing" loading="lazy"><figcaption>BOX</figcaption></figure>
+    <figure><img src="images/gallery/06.jpg" alt="Paddock del JuniorGP" loading="lazy"><figcaption>PADDOCK Y EVENTOS</figcaption></figure>
   </div>
   <div class="brands"><span>SF RACING</span><span>SOLRIMA ECOPRINTER</span><span>TU MARCA AQUÍ</span></div>
 </div></section>
@@ -352,5 +404,39 @@
   <span>Moto2 European Championship · SF Racing</span>
 </div></footer>
 
+
+<script>
+{
+  const levels = {
+    15: ["Presencia <b>limitada</b> en el mono","Presencia <b>limitada</b> en el camión","Invitaciones para los eventos del JuniorGP"],
+    25: ["Presencia <b>limitada</b> en el mono","Presencia <b>limitada</b> en el camión","<b>Un post en redes por carrera</b> (compartido en stories)","Invitaciones para los eventos del JuniorGP"],
+    50: ["Presencia <b>prioritaria</b> en el mono","Presencia <b>limitada</b> en la moto","Presencia <b>limitada</b> en el box","<b>Un post en redes por carrera</b> (compartido en stories)","Invitaciones para los eventos del JuniorGP"],
+    75: ["Presencia <b>prioritaria</b> en el mono","Presencia <b>limitada</b> en la moto, el camión y el box","<b>Un post en redes al mes</b> (compartido en stories)","Invitaciones para los eventos del JuniorGP"],
+    100: ["Presencia <b>prioritaria</b> en el mono, la moto y el camión","Presencia <b>limitada</b> en el box","<b>Un post en redes al mes</b> (compartido en stories)","Contenido de redes y publicidad de la marca <b>con el piloto</b>","Acceso <b>VIP</b> y exclusivo a los eventos del JuniorGP","Tour exclusivo por el <b>paddock y el box</b>","Experiencia VIP en el <b>GP de la Comunitat Valenciana de MotoGP</b>"]
+  };
+  const tabs = document.querySelectorAll('.spv-tabs button');
+  const img = document.getElementById('spvImg'), pct = document.getElementById('spvPct'),
+        bar = document.getElementById('spvBar'), list = document.getElementById('spvList'),
+        panel = document.querySelector('.spv-info');
+  Object.keys(levels).forEach(n => { const i = new Image(); i.src = 'images/sponsor/nivel-' + n + '.jpg'; });
+  function show(n){
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.n === String(n)));
+    img.src = 'images/sponsor/nivel-' + n + '.jpg';
+    img.alt = 'Espacios para la marca en el nivel ' + n + '%';
+    pct.textContent = n + '%'; bar.style.width = n + '%';
+    list.innerHTML = levels[n].map(t => '<li>' + t + '</li>').join('');
+    panel.setAttribute('aria-labelledby', 't' + n);
+  }
+  tabs.forEach((b, i) => {
+    b.addEventListener('click', () => show(b.dataset.n));
+    b.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const nx = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      nx.focus(); show(nx.dataset.n);
+    });
+  });
+  show(100);
+}
+</script>
 </body>
 </html>
