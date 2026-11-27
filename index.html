@@ -627,8 +627,15 @@ footer .big{font-size:clamp(3rem,10vw,8rem);color:transparent;-webkit-text-strok
   }
 
   /* Reveal on scroll */
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv,.wipe,.pop').forEach(el => io.observe(el));
+  /* clipped images report no intersection, so watch their container instead */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target;
+    t.classList.add('in');
+    t.querySelectorAll('.wipe,.pop').forEach(c => c.classList.add('in'));
+    io.unobserve(t);
+  }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv,.media').forEach(el => io.observe(el));
 
   /* Parallax: hero + big outlined years */
   const heroBg = document.getElementById('heroBg');
