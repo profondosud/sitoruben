@@ -23,7 +23,7 @@
 | Social             | @71rubenromero (Instagram, TikTok)       |
 | Email              | info@rubenromero71.com                   |
 
-**Claim:** PRECISIÓN. VELOCIDAD. DETERMINACIÓN.
+**Claim:** WORKING EVERY DAY FOR MY GOALS (prima: Precisión. Velocidad. Determinación.)
 
 ---
 
@@ -31,7 +31,7 @@
 
 - **Sopratitolo:** MOTO2 EUROPEAN CHAMPIONSHIP
 - **Nome:** RUBÉN ROMERO · #71
-- **Claim:** PRECISIÓN. VELOCIDAD. DETERMINACIÓN.
+- **Claim:** WORKING EVERY DAY FOR MY GOALS (prima: Precisión. Velocidad. Determinación.)
 - **Pulsante:** DESCUBRE MÁS → sezione 01
 - **Foto:** `images/hero.jpg` (in moto, saluto, n. 71)
 
