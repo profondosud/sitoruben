@@ -221,29 +221,37 @@ details p{margin-top:10px}
 .laps b{font:900 italic 1.35rem var(--cond);color:#fff;margin-right:12px}
 @media(max-width:860px){.early{grid-template-columns:1fr}}
 
-/* Early years: full-bleed split background */
-.origins{position:relative;min-height:max(82svh,640px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid var(--line);margin-top:20px}
-.o-bg{position:absolute;top:0;bottom:0;width:58%;background-size:cover;will-change:transform}
-.o-then{left:0;background-image:url(images/temporadas/inicios-minimoto.jpg);background-position:30% center;filter:grayscale(.9) sepia(.25) contrast(1.15) brightness(.8)}
-.o-now{right:0;background-image:url(images/temporadas/2023-moto.jpg);background-position:30% center;filter:brightness(.85)}
-.o-shade{position:absolute;inset:0;background:
-  linear-gradient(90deg,rgba(7,7,7,.15) 0%,rgba(7,7,7,.55) 30%,rgba(7,7,7,.96) 44%,rgba(7,7,7,.96) 56%,rgba(7,7,7,.55) 70%,rgba(7,7,7,.15) 100%),
-  linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 82%,var(--bg) 100%)}
-.o-text{position:relative;z-index:2;max-width:520px;padding:90px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.o-text .big{font-size:clamp(5rem,10vw,8.5rem);color:var(--red);line-height:.8;margin:14px 0 8px}
-.o-text h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}
-.o-q{font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--yellow);margin:14px 0 10px;letter-spacing:.04em}
-.o-text p{color:#d6d6db}
-.o-text .laps{text-align:left;margin-top:24px}
-.o-lab{position:absolute;bottom:7%;z-index:2}
-.o-lab-a{left:max(4vw,18px)}.o-lab-b{right:max(4vw,18px)}
-@media(max-width:760px){
+/* Early years: text left, two clear photos on the right (then above, now below) split by a shadow */
+.origins{position:relative;min-height:640px;display:flex;align-items:center;overflow:hidden;border-top:1px solid var(--line);margin-top:20px}
+.o-bg{position:absolute;left:40%;right:0;background-size:cover;will-change:transform}
+.o-then{top:0;height:50%;background-image:url(images/temporadas/inicios-minimoto.jpg);background-position:40% 45%;filter:saturate(.75) contrast(1.05)}
+.o-now{bottom:0;height:50%;background-image:url(images/temporadas/2023-moto.jpg);background-position:35% 55%}
+.o-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,var(--bg) 0%,var(--bg) 40%,rgba(7,7,7,.55) 45%,rgba(7,7,7,0) 54%),
+  linear-gradient(180deg,var(--bg) 0%,transparent 6%,transparent 94%,var(--bg) 100%)}
+.o-shade::after{content:"";position:absolute;left:38%;right:-2%;top:calc(50% - 46px);height:92px;transform:skewY(-3deg);
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9) 42%,rgba(0,0,0,.9) 58%,rgba(0,0,0,0))}
+.o-shade::before{content:"";position:absolute;left:44%;right:-2%;top:calc(50% - 3px);height:6px;background:var(--red);transform:skewY(-3deg);box-shadow:0 0 24px rgba(225,6,0,.6);z-index:1}
+.o-text{position:relative;z-index:2;width:min(44%,560px);margin-left:max(4vw,18px);padding:80px 0}
+.o-text .big{font-size:clamp(5rem,9vw,8rem);color:var(--red);line-height:.8;margin:14px 0 8px}
+.o-text h3{font-size:clamp(1.9rem,3.2vw,2.8rem)}
+.o-q{font-size:clamp(1.3rem,2.2vw,1.6rem);color:var(--yellow);margin:12px 0 10px;letter-spacing:.04em}
+.o-text p{color:#d6d6db;max-width:48ch}
+.o-text .laps{margin-top:26px}
+.o-text .laps li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:baseline;gap:10px}
+.o-text .laps b{margin:0}
+.o-lab{position:absolute;right:max(3vw,18px);z-index:2}
+.o-lab-a{top:calc(50% - 70px)}.o-lab-b{bottom:7%}
+@media(max-width:860px){
   .origins{display:block;min-height:0}
-  .o-bg{width:100%;height:46%}
-  .o-then{top:0;bottom:auto}.o-now{top:auto;bottom:0}
-  .o-shade{background:linear-gradient(180deg,rgba(7,7,7,.2) 0%,rgba(7,7,7,.9) 30%,rgba(7,7,7,.96) 50%,rgba(7,7,7,.9) 70%,rgba(7,7,7,.2) 100%)}
-  .o-text{margin:0 auto;padding:120px 20px}
-  .o-lab-a{top:20px;bottom:auto}.o-lab-b{bottom:20px}
+  .o-bg{left:0;right:0;height:56vw}
+  .o-then{top:0}.o-now{top:56vw;bottom:auto}
+  .o-shade{background:linear-gradient(180deg,transparent 0,transparent calc(112vw - 70px),var(--bg) 112vw)}
+  .o-shade::after{left:-2%;top:calc(56vw - 36px);height:72px}
+  .o-shade::before{left:-2%;top:calc(56vw - 3px)}
+  .o-text{width:auto;margin:0;padding:calc(112vw + 10px) max(4vw,18px) 70px}
+  .o-lab{right:12px}.o-lab-a{top:calc(56vw - 52px)}.o-lab-b{top:calc(112vw - 48px);bottom:auto}
+  .o-text .laps li{grid-template-columns:74px minmax(0,1fr)}
 }
 /* Early years: evolution montage */
 .evo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border:1px solid var(--line)}
@@ -782,7 +790,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     if (!reduce) {
       heroBg.style.transform = 'translateY(' + (y * .25) + 'px)';
       const org = document.querySelector('.origins');
-      if (org) { const r = org.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; org.querySelector('.o-then').style.transform = 'translateX(' + (p * -40) + 'px)'; org.querySelector('.o-now').style.transform = 'translateX(' + (p * 40) + 'px)'; }
+      if (org) { const r = org.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; org.querySelector('.o-then').style.transform = 'translateX(' + (p * -24) + 'px)'; org.querySelector('.o-now').style.transform = 'translateX(' + (p * 24) + 'px)'; }
       if (!mq.matches) yrs.forEach(el => {
         const r = el.parentElement.getBoundingClientRect();
         const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
