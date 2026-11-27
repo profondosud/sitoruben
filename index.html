@@ -36,7 +36,8 @@ img{display:block;max-width:100%}
 .intro{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 45%,#1a0303 0%,#070707 55%,#000 100%);overflow:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .intro.out{clip-path:polygon(100% 0,100% 0,85% 100%,85% 100%);visibility:hidden}
 .intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.ilogo{position:absolute;left:50%;top:44%;width:min(76vw,900px);aspect-ratio:2024/613;transform:translate(-50%,-50%);fill:#fff;filter:drop-shadow(0 0 30px rgba(225,6,0,.5));animation:ilogo 1.6s var(--ease) both}
+.ilogo{position:absolute;left:50%;top:44%;width:min(76vw,900px);aspect-ratio:2024/613;transform:translate(-50%,-50%);fill:#fff;filter:drop-shadow(0 0 30px rgba(225,6,0,.5))}
+.intro.replay .ilogo{animation:ilogo 1.6s var(--ease) both}
 .intro.gl .ilogo{display:none}
 @keyframes ilogo{0%{opacity:0;transform:translate(-50%,-50%) scale(1.5) skewX(-20deg);filter:blur(12px)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) skewX(0);filter:drop-shadow(0 0 30px rgba(225,6,0,.5))}}
 .ibottom{position:absolute;left:0;right:0;bottom:12vh;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 16px;text-align:center}
@@ -66,13 +67,32 @@ nav ul a{display:block;text-decoration:none;font:700 .95rem var(--cond);letter-s
 nav ul a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:3px;background:var(--red);transform:scaleX(0) skewX(-20deg);transform-origin:left;transition:transform .3s var(--ease)}
 nav ul a:hover{color:#fff}
 nav ul a:hover::after{transform:scaleX(1) skewX(-20deg)}
-.burger{display:none;background:none;border:0;color:#fff;width:44px;height:44px;cursor:pointer;font:900 1.6rem var(--cond)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;position:relative;z-index:3}
+.burger i{position:absolute;left:10px;right:10px;height:3px;background:#fff;transform:skewX(-20deg);transition:transform .45s var(--ease),top .45s var(--ease),background .3s}
+.burger i:first-child{top:18px}.burger i:last-child{top:27px;left:18px}
+nav.menu-open .burger i:first-child{top:22px;transform:rotate(45deg)}
+nav.menu-open .burger i:last-child{top:22px;left:10px;transform:rotate(-45deg);background:var(--red2)}
+.m-foot{display:none}
 @media(max-width:900px){
   .burger{display:block}
-  nav ul{position:fixed;top:68px;left:0;right:0;flex-direction:column;background:#0a0a0a;border-bottom:3px solid var(--red);padding:10px max(4vw,18px) 18px;transform:translateY(-130%);transition:transform .35s var(--ease)}
-  nav ul.open{transform:none}
-  nav ul a{font-size:1.4rem;padding:10px 0}
+  nav.menu-open{background:transparent;border-color:transparent}
+  nav ul{position:fixed;inset:0;z-index:-1;height:100dvh;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    background:rgba(7,7,7,.72);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+    clip-path:circle(0 at calc(100% - 44px) 34px);transition:clip-path .7s var(--ease);visibility:hidden}
+  nav ul::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,rgba(225,6,0,.18) 46% 52%,transparent 52%);pointer-events:none}
+  nav ul.open{clip-path:circle(150% at calc(100% - 44px) 34px);visibility:visible}
+  nav ul li{opacity:0;transform:translateY(24px) skewX(-8deg);transition:opacity .4s,transform .5s var(--ease)}
+  nav ul.open li{opacity:1;transform:none}
+  nav ul.open li:nth-child(1){transition-delay:.12s}nav ul.open li:nth-child(2){transition-delay:.17s}nav ul.open li:nth-child(3){transition-delay:.22s}
+  nav ul.open li:nth-child(4){transition-delay:.27s}nav ul.open li:nth-child(5){transition-delay:.32s}nav ul.open li:nth-child(6){transition-delay:.37s}
+  nav ul.open li:nth-child(7){transition-delay:.42s}nav ul.open li:nth-child(8){transition-delay:.5s}
+  nav ul a{font:900 italic clamp(2.2rem,9vw,3.4rem)/1.05 var(--cond);letter-spacing:.02em;padding:8px 18px;text-align:center;color:#fff}
+  nav ul a::after{left:18px;right:18px;bottom:2px;height:4px}
+  nav ul a:hover,nav ul a:focus-visible{color:var(--red2)}
+  .m-foot{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:34px;font:700 .8rem var(--cond);letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .m-foot span:first-child{color:#fff}
 }
+@media(prefers-reduced-motion:reduce){nav ul,nav ul li,.burger i{transition:none!important}}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;padding-top:120px}
@@ -402,7 +422,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 
 <nav id="nav"><div class="wrap">
   <a href="#top" class="logo" aria-label="Rubén Romero #71, inicio"><svg class="logo-svg" viewBox="0 0 2024 613" width="104" height="32"><use href="#rr71"/></svg></a>
-  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menú">≡</button>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><i></i><i></i></button>
   <ul id="menu">
     <li><a href="#piloto">Piloto</a></li>
     <li><a href="#trayectoria">Trayectoria</a></li>
@@ -411,6 +431,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     <li><a href="#galeria">Galería</a></li>
     <li><a href="#patrocinadores">Patrocinio</a></li>
     <li><a href="#contacto">Contacto</a></li>
+    <li class="m-foot"><span>Rubén Romero · #71</span><span>Moto2 European Championship</span></li>
   </ul>
 </div></nav>
 
@@ -706,10 +727,26 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Logo replays the intro */
+  document.querySelector('nav .logo').addEventListener('click', e => {
+    e.preventDefault(); window.closeMenu && window.closeMenu();
+    scrollTo({ top: 0, behavior: 'instant' });
+    window.RR71Intro && window.RR71Intro.play();
+  });
+
   /* Nav */
   const nav = document.getElementById('nav'), burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+  function closeMenu() { menu.classList.remove('open'); nav.classList.remove('menu-open'); burger.setAttribute('aria-expanded', false); burger.setAttribute('aria-label', 'Abrir menú'); document.body.style.overflow = ''; }
+  window.closeMenu = closeMenu;
+  burger.addEventListener('click', () => {
+    const o = !menu.classList.contains('open');
+    if (!o) return closeMenu();
+    menu.classList.add('open'); nav.classList.add('menu-open');
+    burger.setAttribute('aria-expanded', true); burger.setAttribute('aria-label', 'Cerrar menú');
+    document.body.style.overflow = 'hidden';
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) closeMenu(); });
 
   /* Speed streaks */
   if (!reduce) {
@@ -792,37 +829,46 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script>
-/* Intro controller: works even if WebGL or the CDN fails */
+/* Intro controller: replayable, works even if WebGL or the CDN fails */
 window.RR71Intro = (() => {
   const intro = document.getElementById('intro');
   const lights = [...document.querySelectorAll('#ilights i')];
+  const flash = document.getElementById('iflash');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let seen = false, done = false;
+  const T0 = 700, STEP = 380, OUT = T0 + 5 * STEP + 450;
+  let timers = [], done = true, seen = false;
   try { seen = sessionStorage.getItem('rr71-intro') === '1'; } catch (e) {}
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
   const end = () => {
-    if (done) return; done = true;
+    if (done) return; done = true; clear();
     intro.classList.add('out'); document.body.style.overflow = '';
     try { sessionStorage.setItem('rr71-intro', '1'); } catch (e) {}
     window.dispatchEvent(new Event('rr71-intro-end'));
   };
-  const skip = seen || reduce;
-  if (skip) { intro.classList.add('out'); done = true; }
-  else {
+  const play = () => {
+    clear(); done = false;
+    lights.forEach(l => l.classList.remove('on'));
+    flash.classList.remove('go');
+    intro.classList.remove('out', 'ready', 'replay');
+    void intro.offsetWidth;              /* restart the 2D fallback animation */
+    intro.classList.add('replay');
     document.body.style.overflow = 'hidden';
-    document.getElementById('skip').addEventListener('click', end);
-    /* lights + finish, timed from start */
-    const T0 = 700, STEP = 380;
-    setTimeout(() => intro.classList.add('ready'), 900);
-    lights.forEach((l, i) => setTimeout(() => l.classList.add('on'), T0 + i * STEP));
-    const out = T0 + 5 * STEP + 450;
-    setTimeout(() => { lights.forEach(l => l.classList.remove('on')); document.getElementById('iflash').classList.add('go'); }, out);
-    setTimeout(end, out + 420);
-  }
-  return { skip, end, get done() { return done; }, duration: 700 + 5 * 380 + 450 };
+    window.dispatchEvent(new Event('rr71-intro-start'));
+    timers.push(setTimeout(() => intro.classList.add('ready'), 900));
+    lights.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('on'), T0 + i * STEP)));
+    timers.push(setTimeout(() => { lights.forEach(l => l.classList.remove('on')); flash.classList.add('go'); }, OUT));
+    timers.push(setTimeout(end, OUT + 420));
+  };
+  document.getElementById('skip').addEventListener('click', end);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !done) end(); });
+  if (seen || reduce) intro.classList.add('out'); else play();
+  return { play, end, get done() { return done; }, duration: OUT };
 })();
 </script>
 <script type="module">
-if (!window.RR71Intro.skip) {
+{
+  let start = null;
+  const boot = async () => {
   try {
     const THREE = await import('three');
     const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
@@ -877,10 +923,10 @@ if (!window.RR71Intro.skip) {
     intro.classList.add('gl');
 
     const ease = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 4);
-    const t0 = performance.now(), D = window.RR71Intro.duration / 1000;
-    let running = true;
-    addEventListener('rr71-intro-end', () => setTimeout(() => { running = false; renderer.dispose(); }, 900));
-    (function frame(now) {
+    let t0 = performance.now(), running = false;
+    const D = window.RR71Intro.duration / 1000;
+    addEventListener('rr71-intro-end', () => setTimeout(() => { if (window.RR71Intro.done) running = false; }, 900));
+    function frame(now) {
       if (!running) return;
       const t = (now - t0) / 1000;
       parts.forEach(m => {
@@ -899,8 +945,15 @@ if (!window.RR71Intro.skip) {
       sweep.position.set(-14 + 28 * s, 2.5, 6); sweep.intensity = s > 0 && s < 1 ? 160 : 0;
       renderer.render(scene, camera);
       requestAnimationFrame(frame);
-    })(t0);
-  } catch (e) { console.warn('Intro 3D no disponible, se usa la versión 2D', e); }
+    }
+    start = () => { parts.forEach(m => m.userData.from.set(m.userData.from.x, m.userData.from.y, m.userData.from.z)); t0 = performance.now(); if (!running) { running = true; requestAnimationFrame(frame); } };
+    return true;
+  } catch (e) { console.warn('Intro 3D no disponible, se usa la versión 2D', e); return false; }
+  };
+  let booting = null;
+  const go = async () => { if (!booting) booting = boot(); if (await booting && start) start(); };
+  addEventListener('rr71-intro-start', go);
+  if (!window.RR71Intro.done) go();
 }
 </script>
 </body>
