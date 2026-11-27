@@ -109,6 +109,20 @@ Ofrece alta visibilidad de marca en circuitos, motos y equipamiento técnico. As
 
 ---
 
+## Foto per stagione (redesign novembre 2026)
+
+Max 2 foto per stagione: una in pista + una sul podio (se c'è). Niente test o allenamenti.
+
+| Stagione | In pista | Podio / seconda foto | Fonte |
+|---|---|---|---|
+| 2026 | `temporadas/2026-moto.jpg` (IMG_0617, lotta in gruppo) | `2026-b.jpg` (IMG_6077, pit lane) | WeTransfer |
+| 2025 | `2025-moto.jpg` (IMG_5856) | `2025-podio.jpg` (IMG_4089, trofeo STK Aragón) | WeTransfer |
+| 2024 | `2024-moto.jpg` (pioggia, MotorLand, post 13/10/2024) | `2024-podio.jpg` (IMG_6859) | Facebook Tony Romero Pelaez + WeTransfer |
+| 2023 | `2023-moto.jpg` (#17 Stock 600, post 18/09/2023) | `2023-podio.jpg` (P3 Carrera 1, trofeo Navarra) | Facebook Tony Romero Pelaez |
+| Inizi | `2022-resistencia.jpg` (resistenza di Fortuna, post 27/01/2023) | `inicios-minimoto.jpg`, `inicios-mx.jpg` | Facebook + dossier |
+
+⚠️ Da confermare: anno esatto della gara di resistenza di Fortuna; circuito del podio 2024 (P2) e della pole sotto la pioggia.
+
 ## 03 / Calendario 2026 — Temporada 2026
 
 *Calendario 2026 de Rubén, según el FIM JuniorGP.*
