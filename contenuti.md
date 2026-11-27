@@ -147,7 +147,7 @@ Numeri chiave: **71** Dorsal · **18** Años · **JuniorGP** Campeonato · **Mot
 
 **Rubén Romero**
 - TikTok @71rubenromero: +2,7K seguidores · +900K visualizaciones
-- Instagram @71rubenromero: +2,2K seguidores · +50K visualizaciones / mes
+- Instagram @71rubenromero: **21,5K seguidores (profilo reale, 27/11/2026)** · +50K visualizaciones / mes (dossier aprile 2026; nel dossier i follower erano indicati come +2,2K)
 
 **JuniorGP**
 - +210K seguidores

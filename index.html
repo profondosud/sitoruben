@@ -154,9 +154,12 @@ section{position:relative;padding:clamp(70px,10vw,130px) 0}
 /* ===== ABOUT ===== */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,70px);align-items:center}
 .about .ph{position:relative}
-.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 88%,82% 100%,0 100%)}
-.about .ph .plate{position:absolute;left:-14px;bottom:28px;background:var(--yellow);padding:14px 18px;transform:rotate(-3deg);box-shadow:8px 8px 0 #000}
-.about .ph .plate svg{display:block;width:150px;aspect-ratio:2024/613;fill:#000}
+.about .ph img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+.about .ph::before{content:"";position:absolute;left:-14px;top:12%;bottom:12%;width:4px;background:var(--red)}
+.about .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,7,7,.9) 0%,transparent 38%);pointer-events:none}
+.ph-cap{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;display:flex;flex-direction:column;gap:2px}
+.ph-cap b{font-size:clamp(1.6rem,2.6vw,2.2rem)}
+.ph-cap span{color:#c9c9cf;font-size:.88rem;letter-spacing:.04em}
 .about p{color:#d6d6db;margin-bottom:16px}
 .quote{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:26px 0;padding-left:22px;border-left:6px solid var(--red)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
@@ -220,6 +223,30 @@ details p{margin-top:10px}
 .laps li::before{content:"";position:absolute;left:-8px;top:20px;width:13px;height:13px;background:var(--red);transform:skewX(-14deg)}
 .laps b{font:900 italic 1.35rem var(--cond);color:#fff;margin-right:12px}
 @media(max-width:860px){.early{grid-template-columns:1fr}}
+
+/* ===== 2027 TEASER ===== */
+.teaser{position:relative;height:clamp(520px,80vh,760px);overflow:hidden;margin:20px 0 10px;background:#050505;isolation:isolate}
+.t-stage{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.t-spot{position:absolute;left:50%;top:-10%;width:min(90vw,900px);height:120%;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,rgba(255,240,220,.16) 172deg,rgba(255,240,220,.22) 180deg,rgba(255,240,220,.16) 188deg,transparent 200deg);filter:blur(8px);animation:spot 6s ease-in-out infinite}
+@keyframes spot{0%,100%{opacity:.85}50%{opacity:1}}
+.t-bike{position:relative;z-index:1;width:min(70vw,560px);margin-bottom:6%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.t-floor{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(180deg,#0b0b0d,#000);border-top:1px solid #1a1a1e}
+.t-curtain{position:absolute;top:0;bottom:0;width:52%;z-index:3;background:
+  linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 80%,rgba(0,0,0,.55)),
+  repeating-linear-gradient(90deg,#4a0000 0,#8e0a06 2.2%,#c41a10 4%,#8e0a06 5.8%,#4a0000 8%);
+  box-shadow:inset 0 -60px 80px rgba(0,0,0,.6);transition:transform 2.2s cubic-bezier(.65,0,.2,1)}
+.t-curtain.l{left:0;transform-origin:left top}
+.t-curtain.r{right:0;transform-origin:right top}
+.teaser.in .t-curtain.l{transform:translateX(-62%) skewX(4deg)}
+.teaser.in .t-curtain.r{transform:translateX(62%) skewX(-4deg)}
+.t-valance{position:absolute;left:0;right:0;top:0;height:64px;z-index:4;background:radial-gradient(circle at 50% 0,#a51209 0 38px,transparent 39px) 0 0/80px 64px repeat-x,linear-gradient(#6b0703,#a51209);box-shadow:0 10px 30px rgba(0,0,0,.6);-webkit-mask:radial-gradient(circle at 40px 64px,transparent 22px,#000 23px) 0 0/80px 64px repeat-x;mask:radial-gradient(circle at 40px 64px,transparent 22px,#000 23px) 0 0/80px 64px repeat-x}
+.t-text{position:absolute;z-index:5;left:0;right:0;top:11%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 18px;pointer-events:none}
+.t-year{font-size:clamp(4rem,10vw,8rem);color:transparent;-webkit-text-stroke:2px #fff;line-height:.8;margin-top:12px}
+.t-soon{font-size:clamp(2.2rem,5.6vw,4.4rem);color:#fff;margin-top:6px;letter-spacing:.04em;text-shadow:0 0 30px rgba(225,6,0,.7);opacity:0;transform:translateY(16px);transition:opacity .8s 1.6s,transform .8s 1.6s var(--ease)}
+.teaser.in .t-soon{opacity:1;transform:none}
+.t-text p{color:#d0d0d6;margin-top:10px;font-size:1rem}
+@media(prefers-reduced-motion:reduce){.t-curtain{transition:none}.t-spot{animation:none}.t-soon{transition:none}}
+@media(max-width:600px){.t-bike{margin-bottom:24%;width:86vw}.t-text{top:12%}.teaser.in .t-curtain.l{transform:translateX(-74%)}.teaser.in .t-curtain.r{transform:translateX(74%)}}
 
 /* ===== SEASONS (editorial) ===== */
 .season{position:relative;padding:clamp(56px,8vw,110px) 0;overflow:hidden}
@@ -371,18 +398,17 @@ details p{margin-top:10px}
 /* ===== SOCIAL ===== */
 #redes{background:radial-gradient(ellipse at 20% 50%,rgba(225,6,0,.16),transparent 55%),var(--bg2);overflow:hidden}
 .social-wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(36px,6vw,90px);align-items:center}
-.phone{width:min(100%,330px);margin:0 auto;aspect-ratio:9/17.5;border-radius:42px;background:#000;border:10px solid #1b1b1f;box-shadow:0 0 0 2px #2c2c31,0 40px 90px rgba(0,0,0,.7),0 0 80px rgba(225,6,0,.25);padding:44px 14px 14px;position:relative;transform:rotate(-4deg);overflow:hidden}
-.phone::before{content:"";position:absolute;top:12px;left:50%;width:90px;height:22px;border-radius:12px;background:#111;transform:translateX(-50%)}
-.ph-top{display:flex;align-items:center;gap:16px}
-.ph-avatar{width:66px;height:66px;border-radius:50%;background:var(--red);display:grid;place-items:center;flex:none;box-shadow:0 0 0 3px #000,0 0 0 5px #ff8a00}
-.ph-avatar svg{width:48px;aspect-ratio:2024/613;fill:#fff}
-.ph-nums{display:flex;gap:16px}
-.ph-nums b{display:block;font:700 1rem var(--sans)}
-.ph-nums small{font-size:.68rem;color:var(--muted)}
-.ph-name{font:700 .9rem var(--sans);margin:12px 0}
-.ph-name small{display:block;font-weight:400;color:#bbb;font-size:.75rem}
-.ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.ph-grid i{aspect-ratio:1;background-size:cover;background-position:center}
+.phone{display:block;width:min(100%,320px);margin:0 auto;aspect-ratio:9/18.5;border-radius:44px;background:#000;border:10px solid #1b1b1f;box-shadow:0 0 0 2px #2c2c31,0 40px 90px rgba(0,0,0,.7),0 0 90px rgba(225,6,0,.28);position:relative;transform:rotate(-4deg);overflow:hidden;text-decoration:none;transition:transform .5s var(--ease)}
+.phone:hover{transform:rotate(-2deg) translateY(-6px)}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:86px;height:22px;border-radius:12px;background:#000;transform:translateX(-50%);z-index:3}
+.ph-bar{position:absolute;top:0;left:0;right:0;height:44px;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font:600 .7rem var(--sans);color:#fff;background:#000}
+.ph-bar b{display:none}
+.ph-screen{position:absolute;top:44px;left:0;right:0;bottom:0;overflow:hidden;background:#000}
+.ph-screen img{width:100%;height:auto;display:block;animation:igscroll 16s ease-in-out infinite}
+@keyframes igscroll{0%,12%{transform:translateY(0)}45%,60%{transform:translateY(calc(-100% + 470px))}92%,100%{transform:translateY(0)}}
+.ph-tap{position:absolute;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 6px rgba(255,255,255,.12);left:62%;top:58%;opacity:0;animation:tap 16s infinite}
+@keyframes tap{0%,64%{opacity:0;transform:scale(.6)}66%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.4)}}
+@media(prefers-reduced-motion:reduce){.ph-screen img,.ph-tap{animation:none}}
 .reach{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
 .rcard{position:relative;display:flex;flex-direction:column;gap:2px;padding:24px;background:var(--card);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:border-color .3s,transform .3s var(--ease)}
 a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
@@ -400,45 +426,76 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 @media(max-width:900px){.social-wrap{grid-template-columns:1fr}.phone{width:min(78%,300px);order:2}.why{grid-template-columns:1fr}}
 @media(max-width:520px){.reach{grid-template-columns:1fr}}
 
-/* ===== GALLERY ===== */
-.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,16vw,230px);gap:8px;grid-auto-flow:dense}
-.gallery figure{margin:0;overflow:hidden;position:relative;background:#111}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s}
-.gallery figure:hover img{transform:scale(1.07);filter:contrast(1.1)}
-.gallery figure::after{content:"";position:absolute;inset:auto 0 0 0;height:4px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.gallery figure:hover::after{transform:scaleX(1)}
-.g1{grid-column:span 2;grid-row:span 2}.g2,.g3{grid-row:span 2}.g4,.g5,.g8{grid-column:span 2}
-.gallery figcaption{position:absolute;left:12px;bottom:14px;z-index:1}
-.gallery img{object-position:center 30%}
-@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:44vw}.g2,.g3{grid-row:span 1}}
+/* ===== GALLERY (reel) ===== */
+.reel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.reel-head .head{margin-bottom:0}
+.reel-ctl{display:flex;align-items:center;gap:10px}
+.reel-count{font-size:1.4rem;color:var(--muted);margin-right:10px}
+.reel-count b{color:#fff}
+.reel-btn{width:54px;height:54px;border:1px solid var(--line);background:transparent;color:#fff;font:700 1.3rem var(--sans);cursor:pointer;transform:skewX(-10deg);transition:background .25s,border-color .25s}
+.reel-btn:hover,.reel-btn:focus-visible{background:var(--red);border-color:var(--red);outline:none}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(4vw,18px,calc((100vw - 1240px)/2 + 4vw));padding:36px max(4vw,18px,calc((100vw - 1240px)/2 + 4vw)) 10px;scrollbar-width:none;cursor:grab;outline:none}
+.reel::-webkit-scrollbar{display:none}
+.reel.drag{cursor:grabbing;scroll-snap-type:none}
+.slide{flex:none;margin:0;scroll-snap-align:start;min-width:0}
+.slide .ph{height:clamp(340px,58vh,600px);overflow:hidden;background:#111;position:relative}
+.slide.p .ph{aspect-ratio:4/5}.slide.l .ph{aspect-ratio:3/2}
+.slide img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s;filter:saturate(.85) brightness(.85);user-select:none;-webkit-user-drag:none}
+.slide:hover img,.slide.cur img{transform:scale(1.04);filter:none}
+.slide .ph::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.slide.cur .ph::after,.slide:hover .ph::after{transform:scaleX(1)}
+.slide figcaption{padding:16px 2px 0;display:flex;flex-direction:column;gap:2px}
+.slide figcaption b{font:800 1.25rem var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.slide figcaption span{color:var(--muted);font-size:.88rem}
+.reel-bar{height:3px;background:var(--line);margin-top:28px}
+.reel-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+@media(max-width:600px){.slide .ph{height:auto;width:78vw}.slide.p .ph,.slide.l .ph{aspect-ratio:4/5}.reel-btn{width:46px;height:46px}}
 
-/* ===== SPONSORS ===== */
-.spv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid var(--line);background:var(--card)}
-.spv-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);background:#000}
-.spv-tabs button{background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);padding:16px 6px;font:900 italic clamp(1.3rem,3vw,2.2rem) var(--cond);cursor:pointer;min-height:44px;transition:color .2s,background .2s}
-.spv-tabs button:last-child{border-right:0}
-.spv-tabs button small{display:block;font:700 .62rem var(--cond);font-style:normal;letter-spacing:.2em}
-.spv-tabs button[aria-selected=true]{color:#fff;background:var(--red)}
-.spv-tabs button:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
-.spv-img{position:relative;background:#000;aspect-ratio:16/9}
-.spv-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
-.spv-img img.fade{opacity:0}
-.spv-info{padding:28px;display:flex;flex-direction:column;gap:16px}
-.spv-info .big{font-size:4rem;color:var(--red2)}
-.spv-info .bar{height:8px;background:rgba(255,255,255,.08);transform:skewX(-20deg)}
-.spv-info .bar i{display:block;height:100%;background:var(--red);transition:width .5s var(--ease)}
-.spv-info ul{list-style:none;font-size:.93rem;color:#d9d9de}
-.spv-info li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative}
-.spv-info li::before{content:"";position:absolute;left:4px;top:17px;width:10px;height:6px;background:var(--red);transform:skewX(-20deg)}
-.spv-info li b{color:#fff}
-.spv-note{font-size:.8rem;color:var(--muted)}
-@media(max-width:900px){.spv{grid-template-columns:1fr}}
-.where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
-.where figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden}
-.where img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.where figure:hover img{transform:scale(1.06)}
-.where figcaption{position:absolute;left:12px;bottom:12px}
-@media(max-width:760px){.where{grid-template-columns:1fr 1fr}}
+/* ===== SPONSORS (configurator) ===== */
+.cfg{border:1px solid var(--line);background:linear-gradient(180deg,#121215,#0b0b0d)}
+.cfg-tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
+.cfg-tabs button{position:relative;z-index:1;background:none;border:0;color:var(--muted);padding:18px 6px 16px;cursor:pointer;min-height:44px;transition:color .3s}
+.cfg-tabs b{display:block;font:900 italic clamp(1.4rem,3vw,2.3rem)/1 var(--cond)}
+.cfg-tabs small{font:700 .66rem var(--cond);letter-spacing:.22em;text-transform:uppercase}
+.cfg-tabs button[aria-selected=true]{color:#fff}
+.cfg-tabs button:focus-visible{outline:2px solid var(--yellow);outline-offset:-4px}
+.cfg-ind{position:absolute;bottom:-1px;height:4px;background:var(--red);transition:left .45s var(--ease),width .45s var(--ease);box-shadow:0 0 18px rgba(225,6,0,.7)}
+.cfg-stage{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;grid-template-rows:240px 240px;gap:10px;padding:10px}
+.pc{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#24242a,#0d0d10 70%);border:1px solid var(--line);transition:opacity .5s,filter .5s,border-color .4s,box-shadow .4s}
+.pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px 18px 46px;transition:transform .8s var(--ease)}
+.pc.photo img{object-fit:cover;padding:0}
+.pc.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 45%);z-index:1}
+.pc-mono{grid-row:span 2}.pc-camion{grid-column:span 2}
+.pc-camion img{padding:24px 24px 50px}
+.pc.off{opacity:.28;filter:grayscale(1)}
+.pc.on{border-color:rgba(225,6,0,.55)}
+.pc.on.pri{box-shadow:inset 0 0 0 2px var(--red),0 0 30px rgba(225,6,0,.25)}
+.pc.on img{transform:scale(1.03)}
+.pc-l{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pc-l b{font:800 1.05rem var(--cond);letter-spacing:.14em;text-transform:uppercase}
+.pc-l .st{font:800 .66rem var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;background:#000;color:var(--muted);white-space:nowrap}
+.pc.on .st{background:var(--red);color:#fff}
+.pc.on.pri .st{background:var(--yellow);color:#000}
+.mk{position:absolute;z-index:2;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,212,0,.25);opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s var(--ease)}
+.mk::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--yellow);animation:ping 1.8s infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.8);opacity:0}}
+.pc.on .mk{opacity:1;transform:scale(1)}
+.pc.on:not(.pri) .mk{transform:scale(.75)}
+.pc-redes{display:flex;align-items:center;justify-content:center}
+.pc-redes-in{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:0 16px 30px}
+.pc-redes-in span{color:var(--red2);font-size:1rem;letter-spacing:.06em}
+.pc-redes-in strong{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1}
+.pc-redes-in small{color:var(--muted);font-size:.78rem}
+.cfg-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;padding:24px clamp(18px,3vw,32px);border-top:1px solid var(--line)}
+.cfg-pct b{display:block;font-size:clamp(3.4rem,6vw,5rem);line-height:.85;color:var(--red2)}
+.cfg-pct span{font:700 .72rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+#cfgList{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:.9rem;color:#d9d9de}
+#cfgList li{padding-left:18px;position:relative}
+#cfgList li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:5px;background:var(--red);transform:skewX(-20deg)}
+#cfgList b{color:#fff}
+@media(prefers-reduced-motion:reduce){.mk::after{animation:none}}
+@media(max-width:1000px){.cfg-stage{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.pc-mono{grid-row:span 2}.pc-camion{grid-column:span 2}.cfg-sum{grid-template-columns:1fr}#cfgList{grid-template-columns:1fr}}
+@media(max-width:520px){.cfg-tabs small{display:none}.cfg-stage{grid-auto-rows:170px}}
 .brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
 .brands .lbl{font:700 .8rem var(--cond);letter-spacing:.2em;color:var(--muted);margin-right:6px}
 
@@ -548,7 +605,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
   <div class="about">
     <div class="ph rv">
       <img src="images/about.jpg" alt="Retrato de Rubén Romero">
-      <div class="plate"><svg viewBox="0 0 2024 613"><use href="#rr71"/></svg></div>
+      <div class="ph-cap"><b class="cond">Rubén Romero Arias</b><span>Valencia, 2007 · Dorsal 71</span></div>
     </div>
     <div class="rv d1">
       <p>Rubén Romero Arias (Valencia, 2007) llega al Campeonato de Europa de Moto2 tras una progresión construida paso a paso por las categorías de promoción. Sus inicios en la Hawkers Cup dieron paso a PreMoto3 y, posteriormente, a la Stock 600 del ESBK, donde afrontó por primera vez el salto a una moto de mayor cilindrada y exigencia.</p>
@@ -573,6 +630,41 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 <section id="trayectoria">
   <div class="wrap"><div class="head rv"><span class="kick">Trayectoria</span><h2 class="cond">Cada temporada, un escalón</h2><p>Nada ha llegado de golpe. Esta es la historia de cómo Rubén ha ido subiendo de categoría, curva a curva, desde el debut en Moto2 hacia atrás, hasta sus primeros giros.</p></div></div>
 
+  <article class="teaser" id="t2027" aria-label="Temporada 2027: próximamente">
+    <div class="t-stage">
+      <div class="t-spot"></div>
+      <svg class="t-bike" viewBox="0 0 640 320" role="img" aria-label="Una Moto2 cubierta con una lona, a la espera de 2027">
+        <defs>
+          <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e9ee"/><stop offset=".55" stop-color="#a9a9b2"/><stop offset="1" stop-color="#55555d"/></linearGradient>
+          <linearGradient id="tg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+          <radialGradient id="tg3" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="320" cy="292" rx="260" ry="20" fill="url(#tg3)"/>
+        <circle cx="178" cy="238" r="50" fill="#111"/><circle cx="178" cy="238" r="30" fill="#1c1c20"/>
+        <circle cx="462" cy="238" r="50" fill="#111"/><circle cx="462" cy="238" r="30" fill="#1c1c20"/>
+        <path d="M92 252 C84 214 80 178 96 150 C112 126 142 112 176 112 C206 112 226 120 252 116 C276 112 294 92 324 84 C352 76 384 70 410 74 C442 80 470 100 492 128 C512 152 530 182 540 214 C546 236 548 252 548 262
+                 Q520 244 494 254 Q468 266 440 250 Q404 232 370 248 Q330 264 296 246 Q262 230 232 250 Q204 266 176 248 Q140 230 92 252 Z" fill="url(#tg1)"/>
+        <path d="M92 252 C84 214 80 178 96 150 C112 126 142 112 176 112 C206 112 226 120 252 116 C276 112 294 92 324 84 C352 76 384 70 410 74 C442 80 470 100 492 128 C512 152 530 182 540 214 C546 236 548 252 548 262
+                 Q520 244 494 254 Q468 266 440 250 Q404 232 370 248 Q330 264 296 246 Q262 230 232 250 Q204 266 176 248 Q140 230 92 252 Z" fill="url(#tg2)"/>
+        <g fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3" stroke-linecap="round">
+          <path d="M150 120 C160 170 150 210 160 246"/><path d="M250 118 C262 160 250 205 262 244"/><path d="M330 88 C338 140 324 200 334 254"/><path d="M412 78 C420 140 404 196 418 244"/><path d="M490 130 C496 170 486 210 500 252"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round">
+          <path d="M300 100 C320 92 350 86 380 84"/><path d="M120 140 C140 128 165 122 190 122"/>
+        </g>
+        <use href="#rr71" x="262" y="148" width="130" height="40" fill="#e10600" opacity=".9"/>
+      </svg>
+      <div class="t-floor"></div>
+    </div>
+    <div class="t-curtain l"></div><div class="t-curtain r"></div>
+    <div class="t-valance"></div>
+    <div class="t-text">
+      <span class="kick">Próxima temporada</span>
+      <div class="t-year cond">2027</div>
+      <div class="t-soon cond">Out soon</div>
+      <p>Nuevo año, nuevo reto. Muy pronto, todos los detalles.</p>
+    </div>
+  </article>
   <article class="season">
     <div class="yr cond" data-par>2026</div>
     <div class="wrap">
@@ -632,7 +724,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
         <div class="s-title rv d1"><span class="tag rv"><span>Campeonato de España · ESBK Superstock 600</span></span><h3 class="cond rv d1">Salto a Stock 600</h3><div class="meta rv d2"><span class="tag o"><span>Ilusión Racing</span></span><span class="tag o"><span>Yamaha #17</span></span><span class="tag y"><span>3 podios</span></span></div></div>
       </header>
       <div class="s-media">
-        <figure class="s-main rv"><img src="images/temporadas/2023-main.jpg?v=3" alt="Rubén Romero en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"><figcaption>En pista · ESBK 2023</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2023-main.jpg?v=4" alt="Rubén Romero en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"><figcaption>En pista · ESBK 2023</figcaption></figure>
         <figure class="s-side rv d2"><img src="images/temporadas/2023-side.jpg?v=3" alt="Rubén Romero celebra con champán en el podio del ESBK 2023" loading="lazy"><figcaption>Podio · ESBK 2023</figcaption></figure>
       </div>
       <div class="s-body">
@@ -706,18 +798,17 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 </div></section>
 
 <section id="redes"><div class="wrap social-wrap">
-  <div class="phone rv" aria-hidden="true">
-    <div class="ph-top"><span class="ph-avatar"><svg viewBox="0 0 2024 613"><use href="#rr71"/></svg></span>
-      <div class="ph-nums"><div><b>+2,2K</b><small>seguidores</small></div><div><b>+50K</b><small>visualiz./mes</small></div></div></div>
-    <div class="ph-name">@71rubenromero<small>Piloto · Moto2 European Championship #71</small></div>
-    <div class="ph-grid"><i style="background-image:url(images/gallery/01.jpg)"></i><i style="background-image:url(images/temporadas/2025-side.jpg?v=3)"></i><i style="background-image:url(images/gallery/06.jpg)"></i><i style="background-image:url(images/temporadas/2024-main.jpg?v=3)"></i><i style="background-image:url(images/gallery/02.jpg)"></i><i style="background-image:url(images/temporadas/2026-side.jpg?v=3)"></i><i style="background-image:url(images/gallery/08.jpg)"></i><i style="background-image:url(images/temporadas/2023-side.jpg?v=3)"></i><i style="background-image:url(images/gallery/04.jpg)"></i><i style="background-image:url(images/temporadas/2026-main.jpg?v=3)"></i><i style="background-image:url(images/gallery/07.jpg)"></i><i style="background-image:url(images/temporadas/2025-main.jpg?v=3)"></i><i style="background-image:url(images/gallery/03.jpg)"></i><i style="background-image:url(images/temporadas/2023-main.jpg?v=3)"></i><i style="background-image:url(images/gallery/05.jpg)"></i></div>
-  </div>
+  <a class="phone rv" href="https://www.instagram.com/71rubenromero" target="_blank" rel="noopener" aria-label="Perfil de Instagram de Rubén Romero, @71rubenromero">
+    <div class="ph-bar"><span>9:41</span><b>71rubenromero</b><span>●●●</span></div>
+    <div class="ph-screen"><img src="images/ig-profile.jpg" alt="Captura del perfil de Instagram @71rubenromero" loading="lazy"></div>
+    <span class="ph-tap"></span>
+  </a>
   <div class="social-text">
     <div class="head rv"><span class="kick">Dentro y fuera de la pista</span><h2 class="cond">Una comunidad que crece</h2>
       <p>Cada fin de semana de carreras se vive también en redes. Entrenamientos, paddock, la cuenta atrás para el semáforo y lo que pasa después de la bandera: Rubén lo cuenta en primera persona, y ahí es donde tu marca deja de ser un logo y pasa a formar parte de la historia.</p></div>
     <div class="reach">
       <a class="rcard rv" href="https://www.tiktok.com/@71rubenromero" target="_blank" rel="noopener"><span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.4 6.4 0 1 0 5.4 6.3V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7a4.8 4.8 0 0 1-4.8-4.7z"/></svg></span><b class="cond">+900K</b><span>visualizaciones en TikTok</span><small>+2,7K seguidores</small></a>
-      <a class="rcard rv d1" href="https://www.instagram.com/71rubenromero" target="_blank" rel="noopener"><span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></span><b class="cond">+50K</b><span>visualizaciones al mes en Instagram</span><small>+2,2K seguidores</small></a>
+      <a class="rcard rv d1" href="https://www.instagram.com/71rubenromero" target="_blank" rel="noopener"><span class="ricon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></span><b class="cond">+21,5K</b><span>seguidores en Instagram</span><small>+50K visualizaciones al mes</small></a>
       <div class="rcard big rv d2"><span class="ricon jgp cond">JGP</span><b class="cond">+350K</b><span>visualizaciones por fin de semana en los canales del JuniorGP</span><small>+210K seguidores · Instagram, YouTube, TikTok</small></div>
     </div>
     <ul class="why rv d2">
@@ -725,47 +816,56 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
       <li><b>Audiencia joven y apasionada</b>Seguidores del motociclismo, de las categorías de promoción al Mundial.</li>
       <li><b>Altavoz del campeonato</b>La visibilidad del JuniorGP se suma a la del piloto.</li>
     </ul>
-    <p class="note rv">Datos de redes de abril de 2026.</p>
+    <p class="note rv">Seguidores de Instagram a noviembre de 2026; resto de datos, abril de 2026.</p>
   </div>
 </div></section>
 
-<section id="galeria"><div class="wrap">
-  <div class="head rv"><span class="kick">Galería</span><h2 class="cond">En movimiento</h2></div>
-  <div class="gallery">
-    <figure class="g1 rv"><img src="images/gallery/01.jpg" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy"><figcaption><span class="tag"><span>Moto2 · 2026</span></span></figcaption></figure>
-    <figure class="g2 rv d1"><img src="images/gallery/02.jpg" alt="Rubén celebra con champán en el podio de 2024" loading="lazy"><figcaption><span class="tag y"><span>Podio · Aragón 2024</span></span></figcaption></figure>
-    <figure class="g3 rv d2"><img src="images/gallery/03.jpg" alt="Rubén levanta el trofeo del podio de Stock en 2025" loading="lazy"><figcaption><span class="tag y"><span>Podio · Aragón 2025</span></span></figcaption></figure>
-    <figure class="g4 rv"><img src="images/gallery/04.jpg" alt="Rubén celebra la segunda posición con su equipo en el parque cerrado" loading="lazy"><figcaption><span class="tag y"><span>2º · Aragón 2025</span></span></figcaption></figure>
-    <figure class="g5 rv d1"><img src="images/gallery/05.jpg" alt="Podio de Superstock 600 en Navarra con Rubén en tercera posición" loading="lazy"><figcaption><span class="tag y"><span>Podio · Navarra 2023</span></span></figcaption></figure>
-    <figure class="g6 rv d2"><img src="images/gallery/06.jpg" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy"></figure>
-    <figure class="g7 rv"><img src="images/gallery/07.jpg" alt="Rubén celebra con champán en el podio" loading="lazy"></figure>
-    <figure class="g8 rv d1"><img src="images/gallery/08.jpg" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy"><figcaption><span class="tag"><span>Moto2 · 2026</span></span></figcaption></figure>
+<section id="galeria">
+  <div class="wrap reel-head">
+    <div class="head rv"><span class="kick">Galería</span><h2 class="cond">En movimiento</h2><p>Podios, curvas y paddock: los momentos que cuentan quién es Rubén.</p></div>
+    <div class="reel-ctl rv">
+      <span class="reel-count cond"><b id="reelNow">01</b> / 08</span>
+      <button class="reel-btn" id="reelPrev" type="button" aria-label="Foto anterior">←</button>
+      <button class="reel-btn" id="reelNext" type="button" aria-label="Foto siguiente">→</button>
+    </div>
   </div>
-</div></section>
+  <div class="reel rv" id="reel" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
+      <figure class="slide p"><div class="ph"><img src="images/gallery/01.jpg" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy" draggable="false"></div><figcaption><b>En plena inclinación</b><span>Moto2 European Championship · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/02.jpg" alt="Rubén celebra con champán su segundo puesto en Aragón en 2024" loading="lazy" draggable="false"></div><figcaption><b>Champán en Aragón</b><span>Primer podio europeo · Stock 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/04.jpg" alt="Rubén celebra la segunda posición con el SF Racing en Aragón" loading="lazy" draggable="false"></div><figcaption><b>Segundo en Aragón</b><span>Parque cerrado · Stock 2025</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/03.jpg" alt="Rubén levanta el trofeo del segundo puesto en Aragón 2025" loading="lazy" draggable="false"></div><figcaption><b>El trofeo al cielo</b><span>Podio · Aragón 2025</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/05.jpg" alt="Podio de Superstock 600 en Navarra con Rubén en tercera posición" loading="lazy" draggable="false"></div><figcaption><b>Podio en Navarra</b><span>ESBK Superstock 600 · 2023</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/06.jpg" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy" draggable="false"></div><figcaption><b>Concentración</b><span>Moto2 · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/07.jpg" alt="Rubén celebra en el podio de Aragón 2024" loading="lazy" draggable="false"></div><figcaption><b>La sonrisa del podio</b><span>Aragón · 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/08.jpg" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy" draggable="false"></div><figcaption><b>La Kalex del #71</b><span>SF Racing · 2026</span></figcaption></figure>
+  </div>
+  <div class="wrap"><div class="reel-bar"><i id="reelBar"></i></div></div>
+</section>
 
 <section id="patrocinadores" style="background:var(--bg2)"><div class="wrap">
   <div class="head rv"><span class="kick">Patrocinio</span><h2 class="cond">Tu marca en la parrilla</h2><p>Detrás de cada vuelta hay personas y empresas que creen en este proyecto. Elige tu nivel y mira dónde aparecerá tu marca: en el mono, la moto, el camión, el box y las redes de Rubén.</p></div>
-  <div class="spv rv">
-    <div class="spv-tabs" role="tablist" aria-label="Niveles de patrocinio">
-      <button role="tab" id="t15" aria-selected="false" data-n="15">15%<small>NIVEL 1</small></button>
-      <button role="tab" id="t25" aria-selected="false" data-n="25">25%<small>NIVEL 2</small></button>
-      <button role="tab" id="t50" aria-selected="false" data-n="50">50%<small>NIVEL 3</small></button>
-      <button role="tab" id="t75" aria-selected="false" data-n="75">75%<small>NIVEL 4</small></button>
-      <button role="tab" id="t100" aria-selected="true" data-n="100">100%<small>NIVEL 5</small></button>
+  <div class="cfg rv">
+    <div class="cfg-tabs" role="tablist" aria-label="Niveles de patrocinio">
+      <button role="tab" data-n="15" aria-selected="false"><b>15%</b><small>Nivel 1</small></button>
+      <button role="tab" data-n="25" aria-selected="false"><b>25%</b><small>Nivel 2</small></button>
+      <button role="tab" data-n="50" aria-selected="false"><b>50%</b><small>Nivel 3</small></button>
+      <button role="tab" data-n="75" aria-selected="false"><b>75%</b><small>Nivel 4</small></button>
+      <button role="tab" data-n="100" aria-selected="true"><b>100%</b><small>Nivel 5</small></button>
+      <span class="cfg-ind" id="cfgInd"></span>
     </div>
-    <div class="spv-img"><img id="spvImg" src="images/sponsor/nivel-100.jpg" alt="Espacios para la marca en el nivel 100%: mono, moto, camión, box y redes"></div>
-    <div class="spv-info" role="tabpanel" aria-labelledby="t100">
-      <div class="big cond" id="spvPct">100%</div>
-      <div class="bar"><i id="spvBar" style="width:100%"></i></div>
-      <ul id="spvList"></ul>
-      <p class="spv-note">Los círculos verdes de la imagen marcan dónde va tu logo en cada nivel.</p>
+    <div class="cfg-stage" id="cfgStage">
+      <div class="pc pc-mono" data-k="mono"><img src="images/sponsor/mono.webp" alt="Mono de competición de Rubén Romero" loading="lazy"><i class="mk" style="left:50%;top:24%"></i><i class="mk" style="left:28%;top:22%"></i><i class="mk" style="left:72%;top:22%"></i><div class="pc-l"><b>Mono</b><span class="st"></span></div></div>
+      <div class="pc pc-moto" data-k="moto"><img src="images/sponsor/moto.webp" alt="Moto de Rubén Romero en pista" loading="lazy"><i class="mk" style="left:60%;top:40%"></i><div class="pc-l"><b>Moto</b><span class="st"></span></div></div>
+      <div class="pc pc-camion" data-k="camion"><img src="images/sponsor/camion.webp" alt="Camión del equipo con la decoración del SF Racing" loading="lazy"><i class="mk" style="left:62%;top:44%"></i><i class="mk" style="left:13%;top:48%"></i><div class="pc-l"><b>Camión</b><span class="st"></span></div></div>
+      <div class="pc pc-box photo" data-k="box"><img src="images/sponsor/box.jpg" alt="Rubén en el box del SF Racing" loading="lazy"><i class="mk" style="left:26%;top:22%"></i><div class="pc-l"><b>Box</b><span class="st"></span></div></div>
+      <div class="pc pc-redes" data-k="redes"><div class="pc-redes-in"><span class="cond">@71rubenromero</span><strong class="cond" id="cfgRedes">1 post / mes</strong><small>Instagram · TikTok · stories</small></div><div class="pc-l"><b>Redes</b><span class="st"></span></div></div>
+      <div class="pc pc-vip photo" data-k="vip"><img src="images/gallery/04.jpg" alt="Paddock del JuniorGP" loading="lazy"><div class="pc-l"><b>Paddock y eventos</b><span class="st"></span></div></div>
     </div>
-  </div>
-  <div class="where">
-    <figure class="rv"><img src="images/portrait.jpg" alt="Mono de Rubén Romero" loading="lazy"><figcaption><span class="tag"><span>Mono</span></span></figcaption></figure>
-    <figure class="rv d1"><img src="images/gallery/08.jpg" alt="Moto de Rubén Romero" loading="lazy"><figcaption><span class="tag"><span>Moto</span></span></figcaption></figure>
-    <figure class="rv d2"><img src="images/sponsor/box.jpg" alt="Rubén en el box del SF Racing" loading="lazy"><figcaption><span class="tag"><span>Box</span></span></figcaption></figure>
-    <figure class="rv d3"><img src="images/gallery/04.jpg" alt="Paddock del JuniorGP" loading="lazy"><figcaption><span class="tag"><span>Paddock y eventos</span></span></figcaption></figure>
+    <div class="cfg-sum">
+      <div class="cfg-pct"><b class="cond" id="cfgPct">100%</b><span>de presencia</span></div>
+      <ul id="cfgList"></ul>
+      <a class="btn" href="#contacto"><span>Quiero este nivel</span><span>→</span></a>
+    </div>
   </div>
   <div class="brands"><span class="lbl">CON NOSOTROS</span><span class="tag o"><span>SF Racing</span></span><span class="tag o"><span>Solrima Ecoprinter</span></span><span class="tag"><span>Tu marca aquí</span></span></div>
 </div></section>
@@ -866,7 +966,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     t.querySelectorAll('.wipe,.pop').forEach(c => c.classList.add('in'));
     io.unobserve(t);
   }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.rv,.media').forEach(el => io.observe(el));
+  document.querySelectorAll('.rv,.media,.teaser').forEach(el => io.observe(el));
 
   /* Parallax: hero + big outlined years */
   const heroBg = document.getElementById('heroBg');
@@ -891,36 +991,65 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
   onScroll();
 
-  /* Sponsor viewer */
-  const levels = {
-    15: ["Presencia <b>limitada</b> en el mono", "Presencia <b>limitada</b> en el camión", "Invitaciones para los eventos del JuniorGP"],
-    25: ["Presencia <b>limitada</b> en el mono", "Presencia <b>limitada</b> en el camión", "<b>Un post en redes por carrera</b> (compartido en stories)", "Invitaciones para los eventos del JuniorGP"],
-    50: ["Presencia <b>prioritaria</b> en el mono", "Presencia <b>limitada</b> en la moto", "Presencia <b>limitada</b> en el box", "<b>Un post en redes por carrera</b> (compartido en stories)", "Invitaciones para los eventos del JuniorGP"],
-    75: ["Presencia <b>prioritaria</b> en el mono", "Presencia <b>limitada</b> en la moto, el camión y el box", "<b>Un post en redes al mes</b> (compartido en stories)", "Invitaciones para los eventos del JuniorGP"],
-    100: ["Presencia <b>prioritaria</b> en el mono, la moto y el camión", "Presencia <b>limitada</b> en el box", "<b>Un post en redes al mes</b> (compartido en stories)", "Contenido de redes y publicidad de la marca <b>con el piloto</b>", "Acceso <b>VIP</b> y exclusivo a los eventos del JuniorGP", "Tour exclusivo por el <b>paddock y el box</b>", "Experiencia VIP en el <b>GP de la Comunitat Valenciana de MotoGP</b>"]
+  /* Sponsor configurator */
+  const tiers = {
+    15:  { mono:'L', camion:'L', vip:'inv', list:['Presencia <b>limitada</b> en el mono','Presencia <b>limitada</b> en el camión','Invitaciones para los eventos del JuniorGP'] },
+    25:  { mono:'L', camion:'L', redes:'1 post / carrera', vip:'inv', list:['Presencia <b>limitada</b> en el mono','Presencia <b>limitada</b> en el camión','<b>Un post por carrera</b>, compartido en stories','Invitaciones para los eventos del JuniorGP'] },
+    50:  { mono:'P', moto:'L', box:'L', redes:'1 post / carrera', vip:'inv', list:['Presencia <b>prioritaria</b> en el mono','Presencia <b>limitada</b> en la moto y el box','<b>Un post por carrera</b>, compartido en stories','Invitaciones para los eventos del JuniorGP'] },
+    75:  { mono:'P', moto:'L', camion:'L', box:'L', redes:'1 post / mes', vip:'inv', list:['Presencia <b>prioritaria</b> en el mono','Presencia <b>limitada</b> en moto, camión y box','<b>Un post al mes</b>, compartido en stories','Invitaciones para los eventos del JuniorGP'] },
+    100: { mono:'P', moto:'P', camion:'P', box:'L', redes:'1 post / mes + contenido', vip:'vip', list:['Presencia <b>prioritaria</b> en mono, moto y camión','Presencia <b>limitada</b> en el box','<b>Un post al mes</b> y contenido de la marca <b>con el piloto</b>','Acceso <b>VIP</b> a los eventos del JuniorGP','Tour exclusivo por <b>paddock y box</b>','Experiencia VIP en el <b>GP de la Comunitat Valenciana de MotoGP</b>'] }
   };
-  const tabs = document.querySelectorAll('.spv-tabs button');
-  const img = document.getElementById('spvImg'), pct = document.getElementById('spvPct'),
-        bar = document.getElementById('spvBar'), list = document.getElementById('spvList'),
-        panel = document.querySelector('.spv-info');
-  Object.keys(levels).forEach(n => { const i = new Image(); i.src = 'images/sponsor/nivel-' + n + '.jpg'; });
-  function show(n) {
-    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.n === String(n)));
-    img.classList.add('fade');
-    setTimeout(() => { img.src = 'images/sponsor/nivel-' + n + '.jpg'; img.alt = 'Espacios para la marca en el nivel ' + n + '%'; img.classList.remove('fade'); }, reduce ? 0 : 160);
-    pct.textContent = n + '%'; bar.style.width = n + '%';
-    list.innerHTML = levels[n].map(t => '<li>' + t + '</li>').join('');
-    panel.setAttribute('aria-labelledby', 't' + n);
+  const ctabs = [...document.querySelectorAll('.cfg-tabs button')], ind = document.getElementById('cfgInd');
+  const cards = [...document.querySelectorAll('.pc')];
+  function setTier(n) {
+    const t = tiers[n];
+    ctabs.forEach(b => b.setAttribute('aria-selected', b.dataset.n === String(n)));
+    const cur = ctabs.find(b => b.dataset.n === String(n));
+    ind.style.left = cur.offsetLeft + 'px'; ind.style.width = cur.offsetWidth + 'px';
+    cards.forEach(c => {
+      const v = t[c.dataset.k], st = c.querySelector('.st');
+      c.classList.toggle('on', !!v); c.classList.toggle('off', !v); c.classList.toggle('pri', v === 'P' || v === 'vip');
+      st.textContent = !v ? 'No incluido' : v === 'P' ? 'Prioritaria' : v === 'L' ? 'Limitada' : v === 'inv' ? 'Invitaciones' : v === 'vip' ? 'Acceso VIP' : 'Incluido';
+    });
+    document.getElementById('cfgRedes').textContent = t.redes || 'Sin publicaciones';
+    document.getElementById('cfgPct').textContent = n + '%';
+    document.getElementById('cfgList').innerHTML = t.list.map(x => '<li>' + x + '</li>').join('');
   }
-  tabs.forEach((b, i) => {
-    b.addEventListener('click', () => show(b.dataset.n));
+  ctabs.forEach((b, i) => {
+    b.addEventListener('click', () => setTier(b.dataset.n));
     b.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const nx = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      nx.focus(); show(nx.dataset.n);
+      const nx = ctabs[(i + (e.key === 'ArrowRight' ? 1 : ctabs.length - 1)) % ctabs.length];
+      nx.focus(); setTier(nx.dataset.n);
     });
   });
-  show(100);
+  setTier(100);
+  addEventListener('resize', () => { const c = ctabs.find(b => b.getAttribute('aria-selected') === 'true'); if (c) { ind.style.left = c.offsetLeft + 'px'; ind.style.width = c.offsetWidth + 'px'; } });
+
+  /* Gallery reel */
+  const reel = document.getElementById('reel'), slidesEl = [...reel.querySelectorAll('.slide')];
+  const now = document.getElementById('reelNow'), rbar = document.getElementById('reelBar');
+  let idx = 0;
+  function upd() {
+    const max = reel.scrollWidth - reel.clientWidth;
+    rbar.style.width = (max > 0 ? (reel.scrollLeft / max) * 100 : 100) + '%';
+    const left = reel.getBoundingClientRect().left + parseFloat(getComputedStyle(reel).paddingLeft);
+    let best = 0, bd = 1e9;
+    slidesEl.forEach((sl, i) => { const d = Math.abs(sl.getBoundingClientRect().left - left); if (d < bd) { bd = d; best = i; } });
+    if (reel.scrollLeft >= max - 4) best = slidesEl.length - 1;
+    idx = best; now.textContent = String(best + 1).padStart(2, '0');
+    slidesEl.forEach((sl, i) => sl.classList.toggle('cur', i === best));
+  }
+  const go = i => { idx = Math.max(0, Math.min(slidesEl.length - 1, i)); slidesEl[idx].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'start', block: 'nearest' }); };
+  document.getElementById('reelPrev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('reelNext').addEventListener('click', () => go(idx + 1));
+  reel.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); } });
+  reel.addEventListener('scroll', () => requestAnimationFrame(upd), { passive: true });
+  let dx = null, sl0 = 0;
+  reel.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; dx = e.clientX; sl0 = reel.scrollLeft; reel.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (dx === null) return; reel.scrollLeft = sl0 - (e.clientX - dx); });
+  addEventListener('pointerup', () => { if (dx === null) return; dx = null; reel.classList.remove('drag'); upd(); go(idx); });
+  upd();
 }
 </script>
 
