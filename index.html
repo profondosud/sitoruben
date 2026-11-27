@@ -201,6 +201,30 @@ details p{margin-top:10px}
 .laps b{font:900 italic 1.35rem var(--cond);color:#fff;margin-right:12px}
 @media(max-width:860px){.early{grid-template-columns:1fr}}
 
+/* Early years: full-bleed split background */
+.origins{position:relative;min-height:max(82svh,640px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-top:1px solid var(--line);margin-top:20px}
+.o-bg{position:absolute;top:0;bottom:0;width:58%;background-size:cover;will-change:transform}
+.o-then{left:0;background-image:url(images/temporadas/inicios-minimoto.jpg);background-position:30% center;filter:grayscale(.9) sepia(.25) contrast(1.15) brightness(.8)}
+.o-now{right:0;background-image:url(images/temporadas/2023-moto.jpg);background-position:30% center;filter:brightness(.85)}
+.o-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(7,7,7,.15) 0%,rgba(7,7,7,.55) 30%,rgba(7,7,7,.96) 44%,rgba(7,7,7,.96) 56%,rgba(7,7,7,.55) 70%,rgba(7,7,7,.15) 100%),
+  linear-gradient(180deg,var(--bg) 0%,transparent 18%,transparent 82%,var(--bg) 100%)}
+.o-text{position:relative;z-index:2;max-width:520px;padding:90px 24px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.o-text .big{font-size:clamp(5rem,10vw,8.5rem);color:var(--red);line-height:.8;margin:14px 0 8px}
+.o-text h3{font-size:clamp(1.9rem,3.4vw,2.8rem)}
+.o-q{font-size:clamp(1.3rem,2.4vw,1.7rem);color:var(--yellow);margin:14px 0 10px;letter-spacing:.04em}
+.o-text p{color:#d6d6db}
+.o-text .laps{text-align:left;margin-top:24px}
+.o-lab{position:absolute;bottom:7%;z-index:2}
+.o-lab-a{left:max(4vw,18px)}.o-lab-b{right:max(4vw,18px)}
+@media(max-width:760px){
+  .origins{display:block;min-height:0}
+  .o-bg{width:100%;height:46%}
+  .o-then{top:0;bottom:auto}.o-now{top:auto;bottom:0}
+  .o-shade{background:linear-gradient(180deg,rgba(7,7,7,.2) 0%,rgba(7,7,7,.9) 30%,rgba(7,7,7,.96) 50%,rgba(7,7,7,.9) 70%,rgba(7,7,7,.2) 100%)}
+  .o-text{margin:0 auto;padding:120px 20px}
+  .o-lab-a{top:20px;bottom:auto}.o-lab-b{bottom:20px}
+}
 /* Early years: evolution montage */
 .evo{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000;border:1px solid var(--line)}
 .evo figure{position:absolute;top:0;bottom:0;margin:0}
@@ -523,30 +547,25 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     </div>
   </article>
 
-  <article class="chapter">
-    <div class="yr cond" data-par>2009</div>
-    <div class="wrap early">
-      <div class="ch-text">
-        <span class="tag rv"><span>Los inicios</span></span>
-        <div class="big cond rv d1">2009–22</div>
-        <h3 class="cond rv d1">De la minimoto al ESBK</h3>
-        <p class="rv d2">A los dos años se sube por primera vez a una minimoto. Circuitos pequeños de Valencia, motocross, carreras de resistencia y los primeros campeonatos, hasta llegar al Campeonato de España.</p>
-        <ul class="laps rv d3">
-          <li><b>2022</b>Campeonato de España (ESBK) · PreMoto3 con Ilusión Team</li>
-          <li><b>2021</b>ESBK · PreMoto3 · Campeonato Valenciano de Metrakit</li>
-          <li><b>2019</b>Copa de promoción Hawkers</li>
-          <li><b>2017</b>Primer campeonato</li>
-          <li><b>2 años</b>Su primera minimoto</li>
-        </ul>
-      </div>
-      <div class="evo rv" aria-label="De la minimoto al Campeonato de España: el mismo codo en el suelo">
-        <figure class="then"><img src="images/temporadas/inicios-minimoto.jpg" alt="Rubén de niño tocando el suelo con el codo en minimoto" loading="lazy"></figure>
-        <figure class="now"><img src="images/temporadas/2023-moto.jpg" alt="Rubén en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"></figure>
-        <span class="evo-slash"></span>
-        <span class="tag y evo-a"><span>Minimoto · sus inicios</span></span>
-        <span class="tag evo-b"><span>ESBK Superstock 600 · 2023</span></span>
-        <span class="evo-q cond">El mismo gesto.<br>Otra velocidad.</span>
-            </div>
+  <article class="origins" aria-label="Los inicios: de la minimoto al ESBK">
+    <div class="o-bg o-then" role="img" aria-label="Rubén de niño tocando el suelo con el codo en minimoto"></div>
+    <div class="o-bg o-now" role="img" aria-label="Rubén en plena inclinación en el ESBK Superstock 600 en 2023"></div>
+    <div class="o-shade"></div>
+    <span class="tag y o-lab o-lab-a"><span>Minimoto · sus inicios</span></span>
+    <span class="tag o-lab o-lab-b"><span>ESBK Superstock 600 · 2023</span></span>
+    <div class="o-text">
+      <span class="tag rv"><span>Los inicios</span></span>
+      <div class="big cond rv d1">2009–22</div>
+      <h3 class="cond rv d1">De la minimoto al ESBK</h3>
+      <p class="o-q cond rv d2">El mismo gesto. Otra velocidad.</p>
+      <p class="rv d2">A los dos años se sube por primera vez a una minimoto. Circuitos pequeños de Valencia, motocross, carreras de resistencia y los primeros campeonatos, hasta llegar al Campeonato de España.</p>
+      <ul class="laps rv d3">
+        <li><b>2022</b>Campeonato de España (ESBK) · PreMoto3 con Ilusión Team</li>
+        <li><b>2021</b>ESBK · PreMoto3 · Campeonato Valenciano de Metrakit</li>
+        <li><b>2019</b>Copa de promoción Hawkers</li>
+        <li><b>2017</b>Primer campeonato</li>
+        <li><b>2 años</b>Su primera minimoto</li>
+      </ul>
     </div>
   </article>
 </section>
@@ -725,6 +744,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     nav.classList.toggle('solid', y > 40);
     if (!reduce) {
       heroBg.style.transform = 'translateY(' + (y * .25) + 'px)';
+      const org = document.querySelector('.origins');
+      if (org) { const r = org.getBoundingClientRect(); const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; org.querySelector('.o-then').style.transform = 'translateX(' + (p * -40) + 'px)'; org.querySelector('.o-now').style.transform = 'translateX(' + (p * 40) + 'px)'; }
       if (!mq.matches) yrs.forEach(el => {
         const r = el.parentElement.getBoundingClientRect();
         const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
