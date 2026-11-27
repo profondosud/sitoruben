@@ -58,7 +58,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-
 nav ul a{text-shadow:0 1px 8px rgba(0,0,0,.6)}
 nav.solid{background:rgba(7,7,7,.88);backdrop-filter:blur(10px);border-color:var(--line)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
-.logo{display:inline-flex;align-items:center;text-decoration:none;color:#fff;transition:color .2s}
+.logo{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#fff;transition:color .2s}
 .logo:hover{color:var(--red2)}
 .logo b{background:var(--red);padding:2px 12px 0 10px;transform:skewX(-14deg);display:inline-block}
 .logo b span{display:inline-block;transform:skewX(14deg)}
@@ -122,10 +122,10 @@ nav.menu-open .burger i:last-child{top:22px;left:10px;transform:rotate(-45deg);b
 .hero-strip{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:rgba(7,7,7,.7);backdrop-filter:blur(6px)}
 .hero-strip div{padding:18px max(2vw,14px);border-right:1px solid var(--line)}
 .hero-strip div:last-child{border-right:0}
-.hero-strip small{display:block;font:700 .72rem var(--cond);letter-spacing:.2em;color:var(--muted)}
+.hero-strip small{display:block;font:700 .78rem var(--cond);letter-spacing:.2em;color:var(--muted)}
 .hero-strip b{font:900 italic 1.5rem var(--cond);text-transform:uppercase}
 @media(max-width:760px){
-  .hero-bg{inset:0;clip-path:none}
+  .hero-bg{inset:0;clip-path:none;background-image:url(images/hero-m.jpg)}
   .hero-bg::after{background:linear-gradient(0deg,var(--bg) 22%,rgba(7,7,7,.55) 60%,rgba(7,7,7,.25))}
   .hero .slash{left:auto;right:12%;opacity:.8}
   .hero-strip{grid-template-columns:1fr 1fr}
@@ -164,7 +164,7 @@ section{position:relative;padding:clamp(70px,10vw,130px) 0}
 .quote{font-size:clamp(1.8rem,3.4vw,2.7rem);margin:26px 0;padding-left:22px;border-left:6px solid var(--red)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
 .facts div{background:var(--bg2);padding:18px}
-.facts small{display:block;font:700 .7rem var(--cond);letter-spacing:.2em;color:var(--muted)}
+.facts small{display:block;font:700 .76rem var(--cond);letter-spacing:.2em;color:var(--muted)}
 .facts b{font:900 italic 1.45rem var(--cond);text-transform:uppercase}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
 summary{cursor:pointer;font:800 1rem var(--cond);letter-spacing:.16em;color:var(--red2);list-style:none;min-height:44px;display:flex;align-items:center}
@@ -203,7 +203,7 @@ details p{margin-top:10px}
 .stats div{padding:14px 18px;border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
 .stats b{display:block;font:900 italic 2.3rem/1 var(--cond)}
-.stats span{font:700 .7rem var(--cond);letter-spacing:.2em;color:var(--muted)}
+.stats span{font:700 .76rem var(--cond);letter-spacing:.2em;color:var(--muted)}
 .stats .hl b{color:var(--yellow)}
 @media(max-width:860px){
   .ch-grid,.chapter.flip .ch-grid{grid-template-columns:1fr}
@@ -268,14 +268,17 @@ details p{margin-top:10px}
 .s-media figcaption{position:absolute;left:0;bottom:0;right:0;padding:42px 18px 14px;background:linear-gradient(transparent,rgba(0,0,0,.78));font:800 .8rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .s-media figcaption::before{content:"";display:inline-block;width:22px;height:3px;background:var(--red);transform:skewX(-30deg);margin-right:10px;vertical-align:middle}
 .s-side::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--red)}
-.s-body{display:grid;grid-template-columns:minmax(0,1.5fr) auto;gap:clamp(24px,4vw,60px);align-items:start;margin-top:clamp(22px,3vw,34px)}
+.s-body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,auto);gap:clamp(24px,4vw,60px);align-items:start;margin-top:clamp(22px,3vw,34px)}
 .s-body p{color:#d6d6db;max-width:64ch;font-size:1.04rem}
 .s-body .stats{margin-top:0}
 @media(max-width:860px){
   .s-head{grid-template-columns:1fr}
   .s-media,.season.flip .s-media{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);height:clamp(240px,62vw,420px)}
   .season.flip .s-side{order:0}
-  .s-body{grid-template-columns:1fr}
+  .s-body{grid-template-columns:minmax(0,1fr)}
+  .s-body .stats{width:100%}
+  .s-body .stats div{flex:1 1 0;padding:12px 12px}
+  .s-body .stats b{font-size:1.9rem}
   .season .yr{top:2%;transform:none;font-size:9rem}
 }
 @media(max-width:520px){
@@ -349,6 +352,7 @@ details p{margin-top:10px}
 /* ===== JUNIORGP ===== */
 #juniorgp{background:var(--bg2);overflow:hidden;min-height:640px;display:flex;align-items:center}
 .jgp-bg{position:absolute;top:0;bottom:0;right:0;width:58%;background:url(images/portrait.jpg) center 25%/cover no-repeat;
+  background-image:image-set(url(images/portrait-m.jpg) 1x,url(images/portrait.jpg) 2x);
   -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
 .jgp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 0%,transparent 22%,transparent 80%,var(--bg2) 100%)}
 .jgp{position:relative;z-index:1;width:100%}
@@ -362,13 +366,15 @@ details p{margin-top:10px}
 .jgp-stats div{padding:18px;border-right:1px solid var(--line)}
 .jgp-stats div:last-child{border-right:0}
 .jgp-stats b{display:block;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1}
-.jgp-stats span{font:700 .68rem var(--cond);letter-spacing:.16em;color:var(--muted)}
+.jgp-stats span{font:700 .75rem var(--cond);letter-spacing:.16em;color:var(--muted)}
 @media(max-width:860px){
   #juniorgp{display:block;padding-top:0}
   .jgp-bg{position:relative;width:100%;height:70vw;max-height:480px;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%)}
   .jgp{margin-top:-40px}
-  .jgp-stats{grid-template-columns:1fr 1fr 1fr}
-  .jgp-stats div{padding:14px 10px}
+  .jgp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .jgp-stats div{padding:14px 10px;min-width:0}
+  .jgp-stats b{font-size:1.7rem}
+  .jgp-stats span{display:block;font-size:.66rem;letter-spacing:.08em;line-height:1.35;overflow-wrap:anywhere}
 }
 
 /* ===== CALENDAR timing board ===== */
@@ -456,7 +462,7 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 .cfg-tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--line)}
 .cfg-tabs button{position:relative;z-index:1;background:none;border:0;color:var(--muted);padding:18px 6px 16px;cursor:pointer;min-height:44px;transition:color .3s}
 .cfg-tabs b{display:block;font:900 italic clamp(1.4rem,3vw,2.3rem)/1 var(--cond)}
-.cfg-tabs small{font:700 .66rem var(--cond);letter-spacing:.22em;text-transform:uppercase}
+.cfg-tabs small{font:700 .75rem var(--cond);letter-spacing:.22em;text-transform:uppercase}
 .cfg-tabs button[aria-selected=true]{color:#fff}
 .cfg-tabs button:focus-visible{outline:2px solid var(--yellow);outline-offset:-4px}
 .cfg-ind{position:absolute;bottom:-1px;height:4px;background:var(--red);transition:left .45s var(--ease),width .45s var(--ease);box-shadow:0 0 18px rgba(225,6,0,.7)}
@@ -473,7 +479,7 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 .pc.on img{transform:scale(1.03)}
 .pc-l{position:absolute;left:14px;right:14px;bottom:12px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .pc-l b{font:800 1.05rem var(--cond);letter-spacing:.14em;text-transform:uppercase}
-.pc-l .st{font:800 .66rem var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;background:#000;color:var(--muted);white-space:nowrap}
+.pc-l .st{font:800 .75rem var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:4px 8px;background:#000;color:var(--muted);white-space:nowrap}
 .pc.on .st{background:var(--red);color:#fff}
 .pc.on.pri .st{background:var(--yellow);color:#000}
 .mk{position:absolute;z-index:2;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(255,212,0,.25);opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s var(--ease)}
@@ -488,14 +494,30 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 .pc-redes-in small{color:var(--muted);font-size:.78rem}
 .cfg-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;padding:24px clamp(18px,3vw,32px);border-top:1px solid var(--line)}
 .cfg-pct b{display:block;font-size:clamp(3.4rem,6vw,5rem);line-height:.85;color:var(--red2)}
-.cfg-pct span{font:700 .72rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.cfg-pct span{font:700 .75rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
 #cfgList{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;font-size:.9rem;color:#d9d9de}
 #cfgList li{padding-left:18px;position:relative}
 #cfgList li::before{content:"";position:absolute;left:0;top:9px;width:9px;height:5px;background:var(--red);transform:skewX(-20deg)}
 #cfgList b{color:#fff}
 @media(prefers-reduced-motion:reduce){.mk::after{animation:none}}
-@media(max-width:1000px){.cfg-stage{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:200px}.pc-mono{grid-row:span 2}.pc-camion{grid-column:span 2}.cfg-sum{grid-template-columns:1fr}#cfgList{grid-template-columns:1fr}}
-@media(max-width:520px){.cfg-tabs small{display:none}.cfg-stage{grid-auto-rows:170px}}
+@media(max-width:1000px){
+  .cfg-stage{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:210px;grid-template-areas:"mono moto" "mono box" "camion camion" "redes vip"}
+  .pc-mono{grid-area:mono}.pc-moto{grid-area:moto}.pc-box{grid-area:box}.pc-camion{grid-area:camion}.pc-redes{grid-area:redes}.pc-vip{grid-area:vip}
+  .cfg-sum{grid-template-columns:1fr}#cfgList{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .cfg-tabs small{display:none}
+  .cfg-stage{grid-auto-rows:178px;gap:8px;padding:8px}
+  .pc img{padding:12px 12px 52px}
+  .pc-l{left:10px;right:10px;bottom:10px;flex-direction:column;align-items:flex-start;gap:5px}
+  .pc-l b{font-size:.9rem;letter-spacing:.1em;line-height:1.1}
+  .pc-l .st{font-size:.7rem;padding:3px 7px}
+  .pc-redes-in{padding:0 10px 54px;gap:4px}
+  .pc-redes-in span{font-size:.74rem;letter-spacing:0;max-width:100%;overflow-wrap:anywhere}
+  .pc-redes-in strong{font-size:1.25rem}
+  .pc-redes-in small{font-size:.72rem}
+  .mk{width:12px;height:12px;margin:-6px 0 0 -6px}
+}
 .brands{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
 .brands .lbl{font:700 .8rem var(--cond);letter-spacing:.2em;color:var(--muted);margin-right:6px}
 
@@ -531,7 +553,10 @@ footer{position:relative;background:#050505;border-top:1px solid var(--line)}
 .fclaim{font-size:1.3rem;color:#fff!important;margin-top:14px;letter-spacing:.06em}
 footer h4{font:800 .9rem var(--cond);letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:16px;display:flex;align-items:center;gap:10px}
 footer h4::before{content:"";width:18px;height:3px;background:var(--red);transform:skewX(-30deg)}
-.flinks{list-style:none;display:grid;gap:8px}
+.flinks{list-style:none;display:grid;gap:0}
+.flinks a{display:inline-block;padding:7px 0}
+.fmail{display:inline-block;padding:8px 0}
+.fbar a{display:inline-block;padding:10px 0}
 .flinks a,.flinks.plain li{color:var(--muted);text-decoration:none;font-size:.95rem;transition:color .2s}
 .flinks a:hover,.fmail:hover{color:#fff}
 .fmail{color:var(--muted);text-decoration:none;font-size:.95rem;overflow-wrap:anywhere}
@@ -541,7 +566,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
 .ficons a:hover{background:var(--red);border-color:var(--red)}
 .fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;padding-bottom:28px;color:#6f6f77;font-size:.85rem}
 .fbar a{color:#6f6f77;text-decoration:none}.fbar a:hover{color:#fff}
-@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+@media(max-width:1100px){.fgrid{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
+footer .btn{padding:12px 20px;font-size:.95rem;max-width:100%}
 @media(max-width:520px){.fgrid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -604,7 +630,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
   <div class="head rv"><span class="kick">El piloto</span><h2 class="cond">Nacido en la cuna del motociclismo</h2><p>Valencia, 2007. Una minimoto a los dos años y una pasión que pasó de padre a hijo. Hoy, el dorsal 71 del Moto2 European Championship.</p></div>
   <div class="about">
     <div class="ph rv">
-      <img src="images/about.jpg" alt="Retrato de Rubén Romero">
+      <img src="images/about.jpg" srcset="images/about-m.jpg 900w, images/about.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Retrato de Rubén Romero">
       <div class="ph-cap"><b class="cond">Rubén Romero Arias</b><span>Valencia, 2007 · Dorsal 71</span></div>
     </div>
     <div class="rv d1">
@@ -673,8 +699,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
         <div class="s-title rv d1"><span class="tag rv"><span>Moto2 European Championship</span></span><h3 class="cond rv d1">Debut en Moto2</h3><div class="meta rv d2"><span class="tag o"><span>SF Racing</span></span><span class="tag o"><span>Kalex</span></span><span class="tag y"><span>Mejor fin de semana · Aragón</span></span></div></div>
       </header>
       <div class="s-media">
-        <figure class="s-main rv"><img src="images/temporadas/2026-main.jpg?v=3" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy"><figcaption>En pista · Moto2 2026</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2026-side.jpg?v=3" alt="Rubén Romero en la parrilla de salida con el SF Racing" loading="lazy"><figcaption>Parrilla · SF Racing</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2026-main.jpg?v=3" srcset="images/temporadas/2026-main-m.jpg?v=3 900w, images/temporadas/2026-main.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy"><figcaption>En pista · Moto2 2026</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2026-side.jpg?v=3" srcset="images/temporadas/2026-side-m.jpg?v=3 900w, images/temporadas/2026-side.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en la parrilla de salida con el SF Racing" loading="lazy"><figcaption>Parrilla · SF Racing</figcaption></figure>
       </div>
       <div class="s-body">
         <p class="rv">Primera temporada en Moto2: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia. El mejor fin de semana llegó en MotorLand Aragón, donde firmó su mejor resultado del año: 7º en la segunda carrera, rodando en el grupo que seguía a los de cabeza.</p>
@@ -690,8 +716,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
         <div class="s-title rv d1"><span class="tag rv"><span>Stock European Championship</span></span><h3 class="cond rv d1">De vuelta al podio</h3><div class="meta rv d2"><span class="tag o"><span>Face Racing → SF Racing</span></span><span class="tag o"><span>Yamaha</span></span><span class="tag y"><span>2º · MotorLand Aragón</span></span></div></div>
       </header>
       <div class="s-media">
-        <figure class="s-main rv"><img src="images/temporadas/2025-main.jpg?v=3" alt="Rubén Romero en curva con la Yamaha del SF Racing en 2025" loading="lazy"><figcaption>En pista · Stock 2025</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2025-side.jpg?v=3" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2025" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2025-main.jpg?v=3" srcset="images/temporadas/2025-main-m.jpg?v=3 900w, images/temporadas/2025-main.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en curva con la Yamaha del SF Racing en 2025" loading="lazy"><figcaption>En pista · Stock 2025</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2025-side.jpg?v=3" srcset="images/temporadas/2025-side-m.jpg?v=3 900w, images/temporadas/2025-side.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2025" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
       </div>
       <div class="s-body">
         <p class="rv">Arranca la temporada con Face Racing y, tras las dos primeras carreras, pasa al SF Racing. Ahí se reencuentra consigo mismo: segundo en MotorLand Aragón en un doblete del equipo, y desde entonces siempre entre los ocho primeros, con un 5º en Valencia para cerrar el año.</p>
@@ -707,8 +733,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
         <div class="s-title rv d1"><span class="tag rv"><span>Stock European Championship</span></span><h3 class="cond rv d1">Rookie con pole y podio</h3><div class="meta rv d2"><span class="tag o"><span>Face Racing</span></span><span class="tag o"><span>Yamaha</span></span><span class="tag y"><span>Pole + 2º · Aragón</span></span></div></div>
       </header>
       <div class="s-media">
-        <figure class="s-main rv"><img src="images/temporadas/2024-main.jpg?v=3" alt="Rubén Romero rodando bajo la lluvia en MotorLand Aragón en 2024" loading="lazy"><figcaption>Pole bajo la lluvia · Aragón</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2024-side.jpg?v=3" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2024" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2024-main.jpg?v=3" srcset="images/temporadas/2024-main-m.jpg?v=3 900w, images/temporadas/2024-main.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero rodando bajo la lluvia en MotorLand Aragón en 2024" loading="lazy"><figcaption>Pole bajo la lluvia · Aragón</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2024-side.jpg?v=3" srcset="images/temporadas/2024-side-m.jpg?v=3 900w, images/temporadas/2024-side.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2024" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
       </div>
       <div class="s-body">
         <p class="rv">Rookie de 16 años en el Campeonato de Europa de Stock con Face Racing. Crece carrera a carrera hasta MotorLand Aragón, en octubre: primera pole de su carrera con la pista mojada y segundo puesto en carrera, su primer podio europeo.</p>
@@ -724,8 +750,8 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
         <div class="s-title rv d1"><span class="tag rv"><span>Campeonato de España · ESBK Superstock 600</span></span><h3 class="cond rv d1">Salto a Stock 600</h3><div class="meta rv d2"><span class="tag o"><span>Ilusión Racing</span></span><span class="tag o"><span>Yamaha #17</span></span><span class="tag y"><span>3 podios</span></span></div></div>
       </header>
       <div class="s-media">
-        <figure class="s-main rv"><img src="images/temporadas/2023-main.jpg?v=4" alt="Rubén Romero en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"><figcaption>En pista · ESBK 2023</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2023-side.jpg?v=3" alt="Rubén Romero celebra con champán en el podio del ESBK 2023" loading="lazy"><figcaption>Podio · ESBK 2023</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2023-main.jpg?v=4" srcset="images/temporadas/2023-main-m.jpg?v=4 900w, images/temporadas/2023-main.jpg?v=4 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"><figcaption>En pista · ESBK 2023</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2023-side.jpg?v=3" srcset="images/temporadas/2023-side-m.jpg?v=3 900w, images/temporadas/2023-side.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra con champán en el podio del ESBK 2023" loading="lazy"><figcaption>Podio · ESBK 2023</figcaption></figure>
       </div>
       <div class="s-body">
         <p class="rv">Primera temporada en una moto de mayor cilindrada y exigencia, y la confirmación llega pronto: segundo en el Circuit Ricardo Tormo, en casa, y dos terceros puestos más, uno de ellos en Navarra. Cierra el Campeonato de España en cuarta posición.</p>
@@ -830,14 +856,14 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
     </div>
   </div>
   <div class="reel rv" id="reel" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
-      <figure class="slide p"><div class="ph"><img src="images/gallery/01.jpg" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy" draggable="false"></div><figcaption><b>En plena inclinación</b><span>Moto2 European Championship · 2026</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/02.jpg" alt="Rubén celebra con champán su segundo puesto en Aragón en 2024" loading="lazy" draggable="false"></div><figcaption><b>Champán en Aragón</b><span>Primer podio europeo · Stock 2024</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/04.jpg" alt="Rubén celebra la segunda posición con el SF Racing en Aragón" loading="lazy" draggable="false"></div><figcaption><b>Segundo en Aragón</b><span>Parque cerrado · Stock 2025</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/03.jpg" alt="Rubén levanta el trofeo del segundo puesto en Aragón 2025" loading="lazy" draggable="false"></div><figcaption><b>El trofeo al cielo</b><span>Podio · Aragón 2025</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/05.jpg" alt="Podio de Superstock 600 en Navarra con Rubén en tercera posición" loading="lazy" draggable="false"></div><figcaption><b>Podio en Navarra</b><span>ESBK Superstock 600 · 2023</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/06.jpg" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy" draggable="false"></div><figcaption><b>Concentración</b><span>Moto2 · 2026</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/07.jpg" alt="Rubén celebra en el podio de Aragón 2024" loading="lazy" draggable="false"></div><figcaption><b>La sonrisa del podio</b><span>Aragón · 2024</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/08.jpg" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy" draggable="false"></div><figcaption><b>La Kalex del #71</b><span>SF Racing · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/01.jpg" srcset="images/gallery/01-m.jpg 900w, images/gallery/01.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy" draggable="false"></div><figcaption><b>En plena inclinación</b><span>Moto2 European Championship · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/02.jpg" srcset="images/gallery/02-m.jpg 900w, images/gallery/02.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra con champán su segundo puesto en Aragón en 2024" loading="lazy" draggable="false"></div><figcaption><b>Champán en Aragón</b><span>Primer podio europeo · Stock 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/04.jpg" srcset="images/gallery/04-m.jpg 900w, images/gallery/04.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra la segunda posición con el SF Racing en Aragón" loading="lazy" draggable="false"></div><figcaption><b>Segundo en Aragón</b><span>Parque cerrado · Stock 2025</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/03.jpg" srcset="images/gallery/03-m.jpg 900w, images/gallery/03.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén levanta el trofeo del segundo puesto en Aragón 2025" loading="lazy" draggable="false"></div><figcaption><b>El trofeo al cielo</b><span>Podio · Aragón 2025</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/05.jpg" srcset="images/gallery/05-m.jpg 900w, images/gallery/05.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Podio de Superstock 600 en Navarra con Rubén en tercera posición" loading="lazy" draggable="false"></div><figcaption><b>Podio en Navarra</b><span>ESBK Superstock 600 · 2023</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/06.jpg" srcset="images/gallery/06-m.jpg 900w, images/gallery/06.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy" draggable="false"></div><figcaption><b>Concentración</b><span>Moto2 · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph"><img src="images/gallery/07.jpg" srcset="images/gallery/07-m.jpg 900w, images/gallery/07.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra en el podio de Aragón 2024" loading="lazy" draggable="false"></div><figcaption><b>La sonrisa del podio</b><span>Aragón · 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph"><img src="images/gallery/08.jpg" srcset="images/gallery/08-m.jpg 900w, images/gallery/08.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy" draggable="false"></div><figcaption><b>La Kalex del #71</b><span>SF Racing · 2026</span></figcaption></figure>
   </div>
   <div class="wrap"><div class="reel-bar"><i id="reelBar"></i></div></div>
 </section>
@@ -859,7 +885,7 @@ footer h4::before{content:"";width:18px;height:3px;background:var(--red);transfo
       <div class="pc pc-camion" data-k="camion"><img src="images/sponsor/camion.webp" alt="Camión del equipo con la decoración del SF Racing" loading="lazy"><i class="mk" style="left:62%;top:44%"></i><i class="mk" style="left:13%;top:48%"></i><div class="pc-l"><b>Camión</b><span class="st"></span></div></div>
       <div class="pc pc-box photo" data-k="box"><img src="images/sponsor/box.jpg" alt="Rubén en el box del SF Racing" loading="lazy"><i class="mk" style="left:26%;top:22%"></i><div class="pc-l"><b>Box</b><span class="st"></span></div></div>
       <div class="pc pc-redes" data-k="redes"><div class="pc-redes-in"><span class="cond">@71rubenromero</span><strong class="cond" id="cfgRedes">1 post / mes</strong><small>Instagram · TikTok · stories</small></div><div class="pc-l"><b>Redes</b><span class="st"></span></div></div>
-      <div class="pc pc-vip photo" data-k="vip"><img src="images/gallery/04.jpg" alt="Paddock del JuniorGP" loading="lazy"><div class="pc-l"><b>Paddock y eventos</b><span class="st"></span></div></div>
+      <div class="pc pc-vip photo" data-k="vip"><img src="images/gallery/04.jpg" srcset="images/gallery/04-m.jpg 900w, images/gallery/04.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Paddock del JuniorGP" loading="lazy"><div class="pc-l"><b>Paddock y eventos</b><span class="st"></span></div></div>
     </div>
     <div class="cfg-sum">
       <div class="cfg-pct"><b class="cond" id="cfgPct">100%</b><span>de presencia</span></div>
