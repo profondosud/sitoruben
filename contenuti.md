@@ -213,3 +213,18 @@ Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecopri
 - [ ] Loghi sponsor reali in alta risoluzione (SOLRIMA, SF Racing, R7Z…)
 - [ ] Collegare il modulo contatti a un servizio di invio (es. Formspree)
 - [ ] Logo RR71 / R7Z in vettoriale
+
+
+---
+
+## Risultati verificati (27/11/2026)
+
+| Anno | Campionato | Team / moto | Risultati chiave | Finale | Fonte |
+|---|---|---|---|---|---|
+| 2026 | FIM Moto2 European Championship | SF Racing · Kalex #71 | Miglior risultato 7º Aragón gara 2; 5 gare a punti; assente a Misano | 21 punti | Wikipedia 2026 Moto2 ECh, MCNews |
+| 2025 | FIM Stock European Championship | Face Racing (R1–2) → SF Racing (R3–7) · Yamaha #71 | 2º Aragón (27/7, doppietta SF Racing con Cretaro); 6º Misano, 8º Catalunya, 5º Valencia | 7º, 54,5 punti | Wikipedia 2025 FIM Stock ECh, motogp.com |
+| 2024 | FIM Stock European Championship | Face Racing · Yamaha #71 | Pole e 2º a Aragón (13/10, prima pole in carriera) | 10º, 40 punti | Wikipedia 2024 FIM Stock ECh, FIM Europe |
+| 2023 | ESBK Superstock 600 (Campeonato de España) | Ilusión Racing · Yamaha #17 | 2º Valencia, 3º Navarra + un altro 3º (3 podi) | 4º, 124 punti | Classifica finale RFME 2023 |
+| 2022 | ESBK PreMoto3 | Ilusión Team #57 | Valencia: 9º e 7º | — | Risultati RFME 2022 |
+
+Correzioni rispetto alla versione precedente: il team 2024 era **Face Racing** (non "RR71 TEAM"); il podio 2025 ad Aragón era a metà stagione, non a chiusura; tolta la frase sui "due giri più veloci" (il giro veloce ufficiale di Aragón gara 2 è di Pawelec); Misano 2026 segnato come "No participó".
