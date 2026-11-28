@@ -21,7 +21,7 @@
 | Moto 2026          | Kalex (sito) — Yamaha nel dossier ⚠️      |
 | Campionato         | FIM JuniorGP — Campeonato de Europa Moto2 |
 | Social             | @71rubenromero (Instagram, TikTok)       |
-| Email              | info@rubenromero71.com                   |
+| Email              | tony@solrima.es                   |
 
 **Claim:** WORKING EVERY DAY FOR MY GOALS (prima: Precisión. Velocidad. Determinación.)
 
@@ -187,7 +187,7 @@ Marchi visibili su tuta/camion/moto nel dossier: **SF Racing**, **SOLRIMA Ecopri
 
 - Instagram: https://www.instagram.com/71rubenromero
 - TikTok: https://www.tiktok.com/@71rubenromero
-- Email: info@rubenromero71.com
+- Email: tony@solrima.es
 - Modulo: Nombre · Email · Mensaje · ENVIAR
 
 ---
