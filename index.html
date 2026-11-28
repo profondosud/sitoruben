@@ -225,15 +225,18 @@ details p{margin-top:10px}
 @media(max-width:860px){.early{grid-template-columns:1fr}}
 
 /* ===== 2027 TEASER ===== */
-.teaser{position:relative;height:clamp(560px,86vh,820px);overflow:hidden;margin:20px 0 10px;background:#030303;isolation:isolate}
+.teaser{position:relative;height:clamp(600px,92vh,860px);overflow:hidden;margin:20px 0 10px;background:#030303;isolation:isolate}
 .t-stage{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
-.t-wall{position:absolute;inset:0 0 24% 0;background:radial-gradient(ellipse 45% 55% at 50% 70%,rgba(255,235,210,.09),transparent 70%),repeating-linear-gradient(90deg,#070707 0 2px,#0a0a0a 2px 90px)}
+.t-wall{position:absolute;inset:0;background:radial-gradient(ellipse 45% 55% at 50% 70%,rgba(255,235,210,.09),transparent 70%),repeating-linear-gradient(90deg,#070707 0 2px,#0a0a0a 2px 90px)}
 .t-spot{position:absolute;left:50%;top:-12%;width:min(110vw,1100px);height:125%;transform:translateX(-50%);z-index:1;pointer-events:none;
   background:conic-gradient(from 180deg at 50% 0%,transparent 158deg,rgba(255,238,215,.10) 168deg,rgba(255,240,220,.2) 180deg,rgba(255,238,215,.10) 192deg,transparent 202deg);filter:blur(10px);animation:spot 7s ease-in-out infinite}
 @keyframes spot{0%,100%{opacity:.85}50%{opacity:1}}
 .t-bike{position:relative;z-index:2;width:min(76vw,720px);margin-bottom:3.5%;filter:drop-shadow(0 26px 30px rgba(0,0,0,.7))}
-.t-bike3d{position:relative;z-index:2;display:block;width:min(84vw,900px);aspect-ratio:2.4/1;margin-bottom:1.5%;opacity:0;transition:opacity 1.2s var(--ease)}
-.t-bike3d.ready{opacity:1}
+.t-photo{position:absolute;left:50%;bottom:0;z-index:2;margin:0;height:56%;aspect-ratio:3/2;max-width:100%;transform:translateX(-50%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 20%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,#000 20%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+.t-photo img{width:100%;height:100%;object-fit:contain;display:block;opacity:0;transform:scale(1.04);transition:opacity 1.4s .9s,transform 2.6s .9s var(--ease)}
+.teaser.in .t-photo img{opacity:1;transform:none}
 .t-floor{position:absolute;left:0;right:0;bottom:0;height:24%;z-index:1;background:radial-gradient(ellipse 50% 60% at 50% 0,rgba(255,238,215,.10),transparent 70%),linear-gradient(180deg,#0e0e10,#000);border-top:1px solid #1b1b1f}
 .t-curtain{position:absolute;top:0;bottom:0;width:51%;z-index:4;transition:transform 2.6s cubic-bezier(.65,0,.2,1);will-change:transform}
 .t-curtain-svg{width:100%;height:100%;display:block}
@@ -249,7 +252,7 @@ details p{margin-top:10px}
 .teaser.in .t-soon{opacity:1;transform:none}
 .t-text p{color:#d0d0d6;margin-top:8px;font-size:1rem}
 @media(prefers-reduced-motion:reduce){.t-curtain{transition:none}.t-spot{animation:none}.t-soon{transition:none}}
-@media(max-width:600px){.t-bike{width:96vw;margin-bottom:16%}.t-bike3d{width:100vw;aspect-ratio:1.6/1;margin-bottom:18%}.teaser.in .t-curtain.l,.teaser.in .t-curtain.r{transform:scaleX(.14)}.t-text p{font-size:.92rem;max-width:66vw}}
+@media(max-width:600px){.t-bike{width:96vw;margin-bottom:16%}.t-photo{height:auto;width:92%;bottom:5%}.teaser.in .t-curtain.l,.teaser.in .t-curtain.r{transform:scaleX(.14)}.t-text p{font-size:.92rem;max-width:66vw}}
 
 /* ===== SEASONS (editorial) ===== */
 .season{position:relative;padding:clamp(56px,8vw,110px) 0;overflow:hidden}
@@ -736,50 +739,8 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
     <div class="t-stage">
       <div class="t-spot"></div>
       <div class="t-wall"></div>
-      <svg class="t-bike" viewBox="40 60 680 330" role="img" aria-label="Una Moto2 cubierta con una lona, a la espera de la temporada 2027">
-        <defs>
-          <linearGradient id="sh1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f4f7"/><stop offset=".45" stop-color="#c4c4cc"/><stop offset=".8" stop-color="#7d7d87"/><stop offset="1" stop-color="#4a4a52"/></linearGradient>
-          <radialGradient id="sh2" cx=".55" cy=".05" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <linearGradient id="sh3" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".18" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
-          <radialGradient id="gr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-          <radialGradient id="ty" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="#0c0c0e"/><stop offset=".9" stop-color="#1d1d21"/><stop offset="1" stop-color="#050505"/></radialGradient>
-          <filter id="soft"><feGaussianBlur stdDeviation="1.6"/></filter>
-          <clipPath id="clipSheet"><path d="M84 262 C78 228 82 188 96 164 C112 166 126 178 142 186 C192 197 250 207 292 204 C318 202 332 162 362 150 C392 140 420 118 452 108 C470 103 488 111 502 124 C540 150 570 168 596 182 C620 195 642 216 653 238 C660 252 661 263 657 270 Q632 258 608 270 Q582 284 556 272 Q520 302 486 318 Q452 334 418 322 Q380 338 344 321 Q310 337 276 317 Q250 297 226 273 Q200 262 176 273 Q150 284 124 267 Q104 256 84 262Z"/></clipPath>
-        </defs>
-        <ellipse cx="380" cy="364" rx="330" ry="22" fill="url(#gr)"/>
-        <!-- paddock stands -->
-        <g stroke="#2a2a2e" stroke-width="6" stroke-linecap="round" fill="none"><path d="M150 360 L182 316"/><path d="M640 360 L612 318"/></g>
-        <!-- tyres peeking under the cover -->
-        <circle cx="192" cy="294" r="67" fill="url(#ty)"/><circle cx="192" cy="294" r="40" fill="#141417"/><circle cx="192" cy="294" r="12" fill="#2b2b30"/>
-        <circle cx="602" cy="294" r="67" fill="url(#ty)"/><circle cx="602" cy="294" r="40" fill="#141417"/><circle cx="602" cy="294" r="12" fill="#2b2b30"/>
-        <path d="M150 354 A67 67 0 0 0 234 354" fill="none" stroke="#3a3a40" stroke-width="2" opacity=".6"/>
-        <path d="M560 354 A67 67 0 0 0 644 354" fill="none" stroke="#3a3a40" stroke-width="2" opacity=".6"/>
-        <!-- the cover -->
-        <path d="M84 262 C78 228 82 188 96 164 C112 166 126 178 142 186 C192 197 250 207 292 204 C318 202 332 162 362 150 C392 140 420 118 452 108 C470 103 488 111 502 124 C540 150 570 168 596 182 C620 195 642 216 653 238 C660 252 661 263 657 270 Q632 258 608 270 Q582 284 556 272 Q520 302 486 318 Q452 334 418 322 Q380 338 344 321 Q310 337 276 317 Q250 297 226 273 Q200 262 176 273 Q150 284 124 267 Q104 256 84 262Z" fill="url(#sh1)"/>
-        <g clip-path="url(#clipSheet)">
-          <!-- tension folds radiating from the high points (tail, tank, screen, nose) -->
-          <g fill="none" stroke-linecap="round" filter="url(#soft)">
-            <g stroke="#000" stroke-opacity=".22" stroke-width="7">
-              <path d="M452 110 C436 170 420 240 410 324"/><path d="M452 110 C470 180 488 250 494 316"/><path d="M500 124 C530 180 556 230 566 276"/>
-              <path d="M362 152 C352 210 346 262 344 322"/><path d="M362 152 C384 210 402 262 418 322"/>
-              <path d="M96 166 C104 200 112 236 124 266"/><path d="M142 188 C160 220 168 248 176 272"/>
-              <path d="M292 206 C286 240 282 280 276 316"/><path d="M596 184 C602 214 606 244 608 270"/>
-            </g>
-            <g stroke="#fff" stroke-opacity=".35" stroke-width="3">
-              <path d="M456 112 C442 172 428 240 420 322"/><path d="M366 154 C360 210 356 262 354 320"/><path d="M100 168 C110 200 118 236 130 266"/><path d="M296 206 C292 240 290 280 286 318"/>
-            </g>
-          </g>
-          <!-- sag across the seat between tail and tank -->
-          <path d="M150 196 C200 214 250 222 300 212" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10" filter="url(#soft)"/>
-          <rect x="40" y="60" width="680" height="330" fill="url(#sh2)"/>
-          <rect x="40" y="60" width="680" height="330" fill="url(#sh3)"/>
-          <!-- shadow along the hem -->
-          <path d="M657 270 Q632 258 608 270 Q582 284 556 272 Q520 302 486 318 Q452 334 418 322 Q380 338 344 321 Q310 337 276 317 Q250 297 226 273 Q200 262 176 273 Q150 284 124 267 Q104 256 84 262" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="16" filter="url(#soft)"/>
-          <use href="#rr71" x="236" y="226" width="150" height="46" fill="#d10a00" opacity=".88" transform="rotate(-3 311 249)"/>
-          <text x="520" y="232" font-family="Barlow Condensed,Impact,sans-serif" font-style="italic" font-weight="900" font-size="44" fill="#d10a00" opacity=".85" transform="rotate(4 540 220)">71</text>
-        </g>
-      </svg>
-      <div class="t-floor"></div>
+      <figure class="t-photo"><img src="images/teaser-2027.jpg" srcset="images/teaser-2027-m.jpg 900w, images/teaser-2027.jpg 1536w" sizes="(max-width:600px) 100vw, 60vw" alt="Una moto cubierta con una tela roja de satén, a la espera de la temporada 2027" loading="lazy"></figure>
+      
     </div>
     <div class="t-curtain l"><svg class="t-curtain-svg" viewBox="0 0 400 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
@@ -1376,281 +1337,6 @@ window.RR71Intro = (() => {
   addEventListener('rr71-intro-start', go);
   if (!window.RR71Intro.done) go();
 }
-</script>
-<script type="module">
-import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-
-/* 2027 teaser: a Moto2 under a fabric cover, draped by a small cloth simulation */
-(() => {
-  const host = document.getElementById('t2027');
-  if (!host) return;
-  const stage = host.querySelector('.t-stage'), fallback = host.querySelector('.t-bike');
-  let started = false;
-  const io = new IntersectionObserver(es => {
-    if (!started && es.some(e => e.isIntersecting)) { started = true; io.disconnect(); setTimeout(build, 30); }
-  }, { rootMargin: '700px 0px' });
-  io.observe(host);
-
-  function build() {
-    const canvas = document.createElement('canvas');
-    canvas.className = 't-bike3d';
-    canvas.setAttribute('aria-hidden', 'true');
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
-    catch (e) { return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-    const scene = new THREE.Scene();
-    const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environmentIntensity = 0.18;
-
-    /* ---- hidden body the cover rests on: ellipsoids [cx,cy,cz, rx,ry,rz] (metres, x+ = front) ---- */
-    const E = [
-      [ 0.70, 0.31, 0, 0.31, 0.31, 0.075],   // front wheel
-      [-0.70, 0.31, 0, 0.31, 0.31, 0.10],    // rear wheel
-      [ 0.70, 0.64, 0, 0.20, 0.05, 0.09],    // front mudguard
-      [ 0.84, 0.72, 0, 0.25, 0.20, 0.19],    // nose fairing
-      [ 1.03, 0.76, 0, 0.10, 0.09, 0.09],    // nose tip
-      [ 0.58, 0.99, 0, 0.22, 0.14, 0.14],    // screen bubble
-      [ 0.48, 0.86, 0, 0.07, 0.05, 0.32],    // clip-ons
-      [ 0.20, 0.86, 0, 0.30, 0.17, 0.20],    // tank
-      [ 0.30, 0.55, 0, 0.48, 0.25, 0.21],    // side fairing
-      [ 0.12, 0.33, 0, 0.36, 0.12, 0.15],    // belly pan
-      [-0.25, 0.74, 0, 0.28, 0.07, 0.15],    // seat
-      [-0.62, 0.86, 0, 0.20, 0.09, 0.13],    // tail
-      [-0.92, 0.98, 0, 0.15, 0.06, 0.09],    // tail tip
-      [-0.35, 0.56, 0, 0.30, 0.17, 0.14]     // swingarm / exhaust area
-    ];
-
-    /* ---- cloth ---- */
-    const NX = 66, NZ = 40, LX = 2.45, LZ = 1.3, dx = LX / (NX - 1), dz = LZ / (NZ - 1);
-    const N = NX * NZ, P = new Float32Array(N * 3), Q = new Float32Array(N * 3), W = new Float32Array(N).fill(1);
-    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
-      const k = (j * NX + i) * 3;
-      P[k] = Q[k] = -LX / 2 + i * dx - 0.02;
-      P[k + 1] = Q[k + 1] = 1.17 + 0.002 * Math.sin(i * 1.7 + j);
-      P[k + 2] = Q[k + 2] = -LZ / 2 + j * dz;
-    }
-    const ca = [], cb = [], cr = [], cs = [];
-    const add = (a, b, s) => {
-      ca.push(a); cb.push(b); cs.push(s);
-      const x = P[a * 3] - P[b * 3], y = P[a * 3 + 1] - P[b * 3 + 1], z = P[a * 3 + 2] - P[b * 3 + 2];
-      cr.push(Math.hypot(x, y, z));
-    };
-    const id = (i, j) => j * NX + i;
-    for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) {
-      if (i < NX - 1) add(id(i, j), id(i + 1, j), 1);
-      if (j < NZ - 1) add(id(i, j), id(i, j + 1), 1);
-      if (i < NX - 1 && j < NZ - 1) { add(id(i, j), id(i + 1, j + 1), .8); add(id(i + 1, j), id(i, j + 1), .8); }
-      if (i < NX - 2) add(id(i, j), id(i + 2, j), .22);
-      if (j < NZ - 2) add(id(i, j), id(i, j + 2), .22);
-    }
-    // elastic hem: the border of the cover is shorter, so it gathers around the bike like a fitted cover
-    for (let c = 0; c < ca.length; c++) {
-      if (cs[c] !== 1) continue;
-      const a = ca[c], b = cb[c], ia = a % NX, ja = (a / NX) | 0, ib = b % NX, jb = (b / NX) | 0;
-      const edge = (ja === jb && (ja < 2 || ja > NZ - 3)) || (ia === ib && (ia < 2 || ia > NX - 3));
-      if (edge) cr[c] *= (ia === ib ? 0.6 : 0.72);
-    }
-    const A = Int32Array.from(ca), B = Int32Array.from(cb), R = Float32Array.from(cr), S = Float32Array.from(cs), C = A.length;
-    const g = 9.8 * (1 / 60) * (1 / 60);
-
-    function collide() {
-      for (let p = 0; p < N; p++) {
-        if (!W[p]) continue;
-        const k = p * 3;
-        let x = P[k], y = P[k + 1], z = P[k + 2], hit = false;
-        for (let e = 0; e < E.length; e++) {
-          const o = E[e], ux = (x - o[0]) / o[3], uy = (y - o[1]) / o[4], uz = (z - o[2]) / o[5];
-          const r2 = ux * ux + uy * uy + uz * uz;
-          if (r2 < 1) {
-            const s = 1.006 / Math.sqrt(r2 || 1e-6);
-            x = o[0] + ux * s * o[3]; y = o[1] + uy * s * o[4]; z = o[2] + uz * s * o[5]; hit = true;
-          }
-        }
-        if (y < 0.004) { y = 0.004; hit = true; }
-        if (hit) {
-          W[p] = 0;   // static friction: a cover that touches the bike (or the floor) stays put
-          P[k] = x; P[k + 1] = y; P[k + 2] = z;
-          // friction: kill most of the tangential velocity on contact
-          Q[k] = x - (x - Q[k]) * 0.04; Q[k + 1] = y - (y - Q[k + 1]) * 0.04; Q[k + 2] = z - (z - Q[k + 2]) * 0.04;
-        }
-      }
-    }
-    function step() {
-      for (let p = 0; p < N; p++) {
-        if (!W[p]) continue;
-        const k = p * 3;
-        const vx = (P[k] - Q[k]) * 0.975, vy = (P[k + 1] - Q[k + 1]) * 0.975, vz = (P[k + 2] - Q[k + 2]) * 0.975;
-        Q[k] = P[k]; Q[k + 1] = P[k + 1]; Q[k + 2] = P[k + 2];
-        P[k] += vx; P[k + 1] += vy - g; P[k + 2] += vz;
-      }
-      for (let it = 0; it < 16; it++) {
-        for (let c = 0; c < C; c++) {
-          const a = A[c] * 3, b = B[c] * 3;
-          const x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2];
-          const l = Math.sqrt(x * x + y * y + z * z) || 1e-6;
-          let d = (l - R[c]) / l;
-          if (S[c] < 1 && d < 0) d *= 0.35;          // bending/shear resist stretch more than compression
-          const wa = W[A[c]], wb = W[B[c]], ws = wa + wb;
-          if (!ws) continue;
-          d *= S[c] / ws;
-          const da = d * wa, db = d * wb;
-          P[a] += x * da; P[a + 1] += y * da; P[a + 2] += z * da;
-          P[b] -= x * db; P[b + 1] -= y * db; P[b + 2] -= z * db;
-        }
-        collide();
-      }
-    }
-
-    /* ---- geometry: the simulated grid is refined with Catmull-Rom for a smooth, high-res surface ---- */
-    const F = 3, FX = (NX - 1) * F + 1, FZ = (NZ - 1) * F + 1, FN = FX * FZ;
-    const FP = new Float32Array(FN * 3);
-    const crm = (p0, p1, p2, p3, t) => 0.5 * (2 * p1 + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t * t * t);
-    const gp = (i, j, c) => P[(Math.min(NZ - 1, Math.max(0, j)) * NX + Math.min(NX - 1, Math.max(0, i))) * 3 + c];
-    function refine() {
-      const row = new Float32Array(4);
-      for (let fj = 0; fj < FZ; fj++) {
-        const j = Math.min(NZ - 2, Math.floor(fj / F)), tj = fj / F - j;
-        for (let fi = 0; fi < FX; fi++) {
-          const i = Math.min(NX - 2, Math.floor(fi / F)), ti = fi / F - i, o = (fj * FX + fi) * 3;
-          for (let c = 0; c < 3; c++) {
-            for (let r = -1; r <= 2; r++) row[r + 1] = crm(gp(i - 1, j + r, c), gp(i, j + r, c), gp(i + 1, j + r, c), gp(i + 2, j + r, c), ti);
-            FP[o + c] = crm(row[0], row[1], row[2], row[3], tj);
-          }
-          if (FP[o + 1] < 0.004) FP[o + 1] = 0.004;
-        }
-      }
-    }
-    const geo = new THREE.BufferGeometry();
-    const pos = new THREE.BufferAttribute(FP, 3);
-    geo.setAttribute('position', pos);
-    const uv = new Float32Array(FN * 2);
-    for (let j = 0; j < FZ; j++) for (let i = 0; i < FX; i++) { const p = j * FX + i; uv[p * 2] = i / (FX - 1); uv[p * 2 + 1] = j / (FZ - 1); }
-    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
-    const idx = [];
-    for (let j = 0; j < FZ - 1; j++) for (let i = 0; i < FX - 1; i++) {
-      const a = j * FX + i, b = a + 1, c = a + FX, d = c + 1;
-      idx.push(a, c, b, b, c, d);
-    }
-    geo.setIndex(idx);
-
-    /* printed cover: RR71 logo + number on the side facing the camera */
-    const tc = document.createElement('canvas'); tc.width = 2048; tc.height = 1024;
-    const tx = tc.getContext('2d');
-    tx.fillStyle = '#ffffff'; tx.fillRect(0, 0, 2048, 1024);
-    // subtle woven texture
-    for (let y = 0; y < 1024; y += 3) { tx.fillStyle = `rgba(0,0,0,${0.025 + 0.02 * Math.random()})`; tx.fillRect(0, y, 2048, 1); }
-    const tex = new THREE.CanvasTexture(tc);
-    tex.flipY = false; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-    const sym = document.getElementById('rr71');
-    if (sym) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2024 613"><g fill="#c80d06">${sym.innerHTML}</g></svg>`;
-      const im = new Image();
-      im.onload = () => {
-        const pxm = 2048 / LX, pzm = 1024 / LZ, w = 0.56 * pxm, h = 0.56 * 613 / 2024 * pzm;
-        tx.drawImage(im, (0.5 + 0.03) * 2048 - w / 2, 0.77 * 1024 - h / 2, w, h);
-        tx.font = `italic 900 ${Math.round(0.2 * pzm)}px "Barlow Condensed", Impact, sans-serif`;
-        tx.fillStyle = '#c80d06'; tx.textAlign = 'center'; tx.textBaseline = 'middle';
-        tx.fillText('71', 0.83 * 2048, 0.74 * 1024);
-        tex.needsUpdate = true; render();
-      };
-      im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-    }
-
-    const cloth = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({
-      color: 0x8f9199, map: tex, roughness: 0.5, sheen: 0.9, sheenColor: new THREE.Color(0xf2f2ff), sheenRoughness: 0.35, clearcoat: 0.08,
-      side: THREE.DoubleSide
-    }));
-    cloth.castShadow = true; cloth.receiveShadow = true;
-    scene.add(cloth);
-
-    /* running gear peeking out under the hem */
-    const rubber = new THREE.MeshStandardMaterial({ color: 0x0b0b0c, roughness: 0.9 });
-    const alloy = new THREE.MeshStandardMaterial({ color: 0x1d1d21, roughness: 0.32, metalness: 0.85 });
-    const steel = new THREE.MeshStandardMaterial({ color: 0x55585f, roughness: 0.3, metalness: 1 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xc89a3a, roughness: 0.25, metalness: 1 });
-    const add3 = (m, x, y, z) => { m.position.set(x, y, z); m.castShadow = true; scene.add(m); return m; };
-    [[0.70, 0.07], [-0.70, 0.095]].forEach(([x, w], n) => {
-      const t = add3(new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.055, 24, 72), rubber), x, 0.305, 0); t.scale.z = w / 0.055;
-      add3(new THREE.Mesh(new THREE.TorusGeometry(0.198, 0.014, 12, 72), alloy), x, 0.305, 0);
-      add3(new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.12, 24), alloy), x, 0.305, 0).rotation.x = Math.PI / 2;
-      for (let k = 0; k < 3; k++) {
-        const sp = add3(new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.026, 0.02), alloy), x, 0.305, 0.0);
-        sp.rotation.z = k * Math.PI * 2 / 3 + 0.4; sp.translateX(0.1);
-      }
-      const disc = add3(new THREE.Mesh(new THREE.CylinderGeometry(n ? 0.11 : 0.15, n ? 0.11 : 0.15, 0.006, 48), steel), x, 0.305, n ? -0.07 : 0.065);
-      disc.rotation.x = Math.PI / 2;
-    });
-    // gold front fork legs, raked back into the cover
-    const fork = new THREE.Vector3(0.53, 0.86, 0).sub(new THREE.Vector3(0.70, 0.305, 0));
-    [-0.085, 0.085].forEach(z => {
-      const leg = add3(new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.03, fork.length(), 20), gold), 0.615, 0.58, z);
-      leg.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), fork.clone().normalize());
-    });
-    // swingarm
-    const sw = new THREE.Vector3(-0.12, 0.47, 0).sub(new THREE.Vector3(-0.70, 0.305, 0));
-    [-0.11, 0.11].forEach(z => {
-      const arm = add3(new THREE.Mesh(new THREE.BoxGeometry(sw.length(), 0.07, 0.03), alloy), -0.41, 0.39, z);
-      arm.rotation.z = Math.atan2(sw.y, sw.x);
-    });
-
-    /* floor: shadow catcher + soft contact shadow */
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.ShadowMaterial({ opacity: 0.55 }));
-    floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
-    const sc = document.createElement('canvas'); sc.width = sc.height = 256;
-    const sx = sc.getContext('2d'), gr = sx.createRadialGradient(128, 128, 10, 128, 128, 128);
-    gr.addColorStop(0, 'rgba(0,0,0,.85)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 256, 256);
-    const ao = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.3), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
-    ao.rotation.x = -Math.PI / 2; ao.position.y = 0.002; scene.add(ao);
-
-    /* lights */
-    const key = new THREE.SpotLight(0xfff1e2, 48, 14, 0.5, 0.7, 1.6);
-    key.position.set(1.4, 4.4, 2.4); key.target.position.set(0, 0.5, 0);
-    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4;
-    scene.add(key, key.target);
-    const rim = new THREE.DirectionalLight(0xff3a24, 2.2); rim.position.set(-2.5, 1.6, -2.5); scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xc8d2ff, 0.35); fill.position.set(-3, 0.8, 3); scene.add(fill);
-    scene.add(new THREE.HemisphereLight(0x30303a, 0x050505, 0.2));
-
-    /* camera framing */
-    const cam = new THREE.PerspectiveCamera(24, 2, 0.1, 50);
-    const look = new THREE.Vector3(0.02, 0.56, 0), dir = new THREE.Vector3(0.16, 0.13, 1).normalize();
-    function frame() {
-      const w = canvas.clientWidth || 800, h = canvas.clientHeight || 400;
-      renderer.setSize(w, h, false);
-      cam.aspect = w / h;
-      const vf = THREE.MathUtils.degToRad(cam.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-      const half = cam.aspect < 1.8 ? 1.62 : 1.42, dist = Math.max(half / Math.tan(hf / 2), 0.62 / Math.tan(vf / 2));
-      cam.position.copy(look).addScaledVector(dir, dist);
-      cam.lookAt(look); cam.updateProjectionMatrix();
-    }
-    function render() { renderer.render(scene, cam); }
-
-    /* run the simulation in slices so the page stays responsive */
-    stage.insertBefore(canvas, fallback || null);
-    let n = 0;
-    const TOTAL = 170;
-    (function sim() {
-      const t0 = performance.now();
-      while (n < TOTAL && performance.now() - t0 < 12) { step(); n++; }
-      if (n < TOTAL) { requestAnimationFrame(sim); return; }
-      refine(); pos.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
-      if (fallback) fallback.style.display = 'none';
-      frame(); render();
-      if ('ResizeObserver' in window) new ResizeObserver(() => { frame(); render(); }).observe(canvas);
-      canvas.classList.add('ready');
-      let raf = 0;
-      addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { frame(); render(); }); });
-    })();
-  }
-})();
 </script>
 </body>
 </html>
