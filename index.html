@@ -249,7 +249,7 @@ details p{margin-top:10px}
 .teaser.in .t-soon{opacity:1;transform:none}
 .t-text p{color:#d0d0d6;margin-top:8px;font-size:1rem}
 @media(prefers-reduced-motion:reduce){.t-curtain{transition:none}.t-spot{animation:none}.t-soon{transition:none}}
-@media(max-width:600px){.t-bike{width:96vw;margin-bottom:16%}.t-bike3d{width:100vw;aspect-ratio:1.5/1;margin-bottom:20%}.teaser.in .t-curtain.l,.teaser.in .t-curtain.r{transform:scaleX(.22)}.t-text{padding:0 22%}.t-text p{font-size:.92rem}}
+@media(max-width:600px){.t-bike{width:96vw;margin-bottom:16%}.t-bike3d{width:100vw;aspect-ratio:1.6/1;margin-bottom:18%}.teaser.in .t-curtain.l,.teaser.in .t-curtain.r{transform:scaleX(.14)}.t-text p{font-size:.92rem;max-width:66vw}}
 
 /* ===== SEASONS (editorial) ===== */
 .season{position:relative;padding:clamp(56px,8vw,110px) 0;overflow:hidden}
@@ -817,7 +817,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
     <div class="t-text">
       <span class="kick">Próxima temporada</span>
       <div class="t-year cond">2027</div>
-      <div class="t-soon cond">Out soon</div>
+      <div class="t-soon cond">Coming Soon!</div>
       <p>Nuevo año, nuevo reto. Muy pronto, todos los detalles.</p>
     </div>
   </article>
@@ -1627,7 +1627,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       renderer.setSize(w, h, false);
       cam.aspect = w / h;
       const vf = THREE.MathUtils.degToRad(cam.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
-      const half = cam.aspect < 1.8 ? 1.3 : 1.42, dist = Math.max(half / Math.tan(hf / 2), 0.62 / Math.tan(vf / 2));
+      const half = cam.aspect < 1.8 ? 1.62 : 1.42, dist = Math.max(half / Math.tan(hf / 2), 0.62 / Math.tan(vf / 2));
       cam.position.copy(look).addScaledVector(dir, dist);
       cam.lookAt(look); cam.updateProjectionMatrix();
     }
@@ -1642,8 +1642,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
       while (n < TOTAL && performance.now() - t0 < 12) { step(); n++; }
       if (n < TOTAL) { requestAnimationFrame(sim); return; }
       refine(); pos.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
-      frame(); render();
       if (fallback) fallback.style.display = 'none';
+      frame(); render();
+      if ('ResizeObserver' in window) new ResizeObserver(() => { frame(); render(); }).observe(canvas);
       canvas.classList.add('ready');
       let raf = 0;
       addEventListener('resize', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { frame(); render(); }); });
