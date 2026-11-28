@@ -502,9 +502,8 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 .reel.drag{cursor:grabbing;scroll-snap-type:none}
 .slide{flex:none;margin:0;scroll-snap-align:start;min-width:0}
 .slide .ph{height:clamp(340px,58vh,600px);overflow:hidden;background:#111;position:relative}
-.slide.p .ph{aspect-ratio:4/5}.slide.l .ph{aspect-ratio:3/2}
 .slide img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s;filter:saturate(.85) brightness(.85);user-select:none;-webkit-user-drag:none}
-.slide:hover img,.slide.cur img{transform:scale(1.04);filter:none}
+.slide:hover img,.slide.cur img{filter:none}
 .slide .ph::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .slide.cur .ph::after,.slide:hover .ph::after{transform:scaleX(1)}
 .slide figcaption{padding:16px 2px 0;display:flex;flex-direction:column;gap:2px}
@@ -512,7 +511,7 @@ a.rcard:hover{border-color:var(--red);transform:translateY(-4px)}
 .slide figcaption span{color:var(--muted);font-size:.88rem}
 .reel-bar{height:3px;background:var(--line);margin-top:28px}
 .reel-bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
-@media(max-width:600px){.slide .ph{height:auto;width:78vw}.slide.p .ph,.slide.l .ph{aspect-ratio:4/5}.reel-btn{width:46px;height:46px}}
+@media(max-width:600px){.slide .ph{height:auto;width:78vw}.slide.p .ph{width:min(78vw,340px)}.reel-btn{width:46px;height:46px}}
 
 /* ===== SPONSORS (configurator) ===== */
 .cfg{border:1px solid var(--line);background:linear-gradient(180deg,#121215,#0b0b0d)}
@@ -711,7 +710,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
     <div class="rv d1">
       <p>Rubén Romero Arias (Valencia, 2007) llega al Campeonato de Europa de Moto2 tras una progresión construida paso a paso por las categorías de promoción. Sus inicios en la Hawkers Cup dieron paso a PreMoto3 y, posteriormente, a la Stock 600 del ESBK, donde afrontó por primera vez el salto a una moto de mayor cilindrada y exigencia.</p>
       <p>Los resultados llegaron pronto: tres podios y cuarto puesto en el Campeonato de España de Superstock 600 en 2023, y después pole y podios en el Campeonato de Europa de Stock. En 2026 debuta en el Moto2 European Championship con el dorsal 71, en la estructura del SF Racing y a los mandos de una Kalex.</p>
-      <blockquote class="quote cond">“Me siento preparado y entusiasmado para afrontar estos nuevos retos.”</blockquote>
+      <blockquote class="quote cond">“Tengo claro hasta dónde quiero llegar y estoy dispuesto a dejarme la piel para conseguirlo.”</blockquote>
       <details>
         <summary>LEER SU HISTORIA</summary>
         <p>Nací el 2 de diciembre de 2007 en Valencia, ciudad considerada cuna del motociclismo español. La afición me llega de la pasión de mi padre por el motor: a los dos años ya me subí a una minimoto. Desde entonces su pasión se convirtió en la mía, y lo que empezó como diversión de fin de semana se ha convertido en mi proyecto de futuro y de vida.</p>
@@ -833,7 +832,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
         <figure class="s-side rv d2"><img src="images/temporadas/2026-side.jpg?v=7" srcset="images/temporadas/2026-side-m.jpg?v=7 900w, images/temporadas/2026-side.jpg?v=7 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero concentrado en la parrilla de salida con el SF Racing" loading="lazy"><figcaption>Parrilla · Concentración</figcaption></figure>
       </div>
       <div class="s-body">
-        <div class="s-copy rv"><p class="s-lead"><em>P7 en Aragón:</em> el primer gran paso en Moto2.</p><p>Primera temporada en Moto2: una moto nueva, un campeonato nuevo y una parrilla con pilotos de mayor experiencia. El mejor fin de semana llegó en MotorLand Aragón, donde firmó su mejor resultado del año: 7º en la segunda carrera, rodando en el grupo que seguía a los de cabeza.</p></div>
+        <div class="s-copy rv"><p class="s-lead"><em>P7 en Aragón:</em> el primer gran paso en Moto2.</p><p>Su primera temporada en Moto2 ha sido una historia de esfuerzo, superación y crecimiento. Pese a enfrentarse a una nueva moto y a rivales con mayor experiencia, ha demostrado su capacidad para estar a la altura. En MotorLand Aragón, su séptima posición en la segunda carrera reflejó el fruto de su trabajo y el potencial de un piloto que tiene mucho camino por recorrer y grandes metas por conquistar.</p></div>
         <aside class="s-card rv d1" aria-label="Ficha de la temporada 2026"><dl><div><dt>Campeonato</dt><dd>Moto2 European Championship</dd></div><div><dt>Equipo</dt><dd>SF Racing</dd></div><div><dt>Moto</dt><dd>Kalex · #71</dd></div><div><dt>Hito</dt><dd>7º en la Carrera 2 de MotorLand Aragón</dd></div></dl><div class="stats"><div class="hl"><b>P7</b><span>MEJOR RESULTADO</span></div><div><b>21</b><span>PUNTOS</span></div><div><b>5</b><span>CARRERAS EN PUNTOS</span></div></div></aside>
       </div>
     </div>
@@ -995,14 +994,14 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
     </div>
   </div>
   <div class="reel rv" id="reel" tabindex="0" aria-label="Galería de fotos, desliza para ver más">
-      <figure class="slide p"><div class="ph"><img src="images/gallery/01.jpg" srcset="images/gallery/01-m.jpg 900w, images/gallery/01.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy" draggable="false"></div><figcaption><b>En plena inclinación</b><span>Moto2 European Championship · 2026</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/02.jpg" srcset="images/gallery/02-m.jpg 900w, images/gallery/02.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra con champán su segundo puesto en Aragón en 2024" loading="lazy" draggable="false"></div><figcaption><b>Champán en Aragón</b><span>Primer podio europeo · Stock 2024</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/04.jpg" srcset="images/gallery/04-m.jpg 900w, images/gallery/04.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra la segunda posición con el SF Racing en Aragón" loading="lazy" draggable="false"></div><figcaption><b>Segundo en Aragón</b><span>Parque cerrado · Stock 2025</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/03.jpg" srcset="images/gallery/03-m.jpg 900w, images/gallery/03.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén levanta el trofeo del segundo puesto en Aragón 2025" loading="lazy" draggable="false"></div><figcaption><b>El trofeo al cielo</b><span>Podio · Aragón 2025</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/05.jpg" srcset="images/gallery/05-m.jpg 900w, images/gallery/05.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Podio de Superstock 600 en Navarra con Rubén en tercera posición" loading="lazy" draggable="false"></div><figcaption><b>Podio en Navarra</b><span>ESBK Superstock 600 · 2023</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/06.jpg" srcset="images/gallery/06-m.jpg 900w, images/gallery/06.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy" draggable="false"></div><figcaption><b>Concentración</b><span>Moto2 · 2026</span></figcaption></figure>
-      <figure class="slide p"><div class="ph"><img src="images/gallery/07.jpg" srcset="images/gallery/07-m.jpg 900w, images/gallery/07.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra en el podio de Aragón 2024" loading="lazy" draggable="false"></div><figcaption><b>La sonrisa del podio</b><span>Aragón · 2024</span></figcaption></figure>
-      <figure class="slide l"><div class="ph"><img src="images/gallery/08.jpg" srcset="images/gallery/08-m.jpg 900w, images/gallery/08.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy" draggable="false"></div><figcaption><b>La Kalex del #71</b><span>SF Racing · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:1040/1300"><img src="images/gallery/01.jpg" srcset="images/gallery/01-m.jpg 900w, images/gallery/01.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación con la Kalex Moto2 del SF Racing" loading="lazy" draggable="false"></div><figcaption><b>En plena inclinación</b><span>Moto2 European Championship · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:867/1300"><img src="images/gallery/02.jpg" srcset="images/gallery/02-m.jpg 900w, images/gallery/02.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra con champán su segundo puesto en Aragón en 2024" loading="lazy" draggable="false"></div><figcaption><b>Champán en Aragón</b><span>Primer podio europeo · Stock 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph" style="aspect-ratio:1500/1000"><img src="images/gallery/04.jpg" srcset="images/gallery/04-m.jpg 900w, images/gallery/04.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra la segunda posición con el SF Racing en Aragón" loading="lazy" draggable="false"></div><figcaption><b>Segundo en Aragón</b><span>Parque cerrado · Stock 2025</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:867/1300"><img src="images/gallery/03.jpg" srcset="images/gallery/03-m.jpg 900w, images/gallery/03.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén levanta el trofeo del segundo puesto en Aragón 2025" loading="lazy" draggable="false"></div><figcaption><b>El trofeo al cielo</b><span>Podio · Aragón 2025</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:867/1300"><img src="images/gallery/05.jpg?v=2" srcset="images/gallery/05-m.jpg?v=2 900w, images/gallery/05.jpg?v=2 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero sonríe con el trofeo de tercer clasificado en Navarra" loading="lazy" draggable="false"></div><figcaption><b>Podio en Navarra</b><span>ESBK Superstock 600 · 2023</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:880/1100"><img src="images/gallery/06.jpg" srcset="images/gallery/06-m.jpg 900w, images/gallery/06.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Detalle del casco de Rubén sobre la Moto2" loading="lazy" draggable="false"></div><figcaption><b>Concentración</b><span>Moto2 · 2026</span></figcaption></figure>
+      <figure class="slide p"><div class="ph" style="aspect-ratio:867/1300"><img src="images/gallery/07.jpg" srcset="images/gallery/07-m.jpg 900w, images/gallery/07.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén celebra en el podio de Aragón 2024" loading="lazy" draggable="false"></div><figcaption><b>La sonrisa del podio</b><span>Aragón · 2024</span></figcaption></figure>
+      <figure class="slide l"><div class="ph" style="aspect-ratio:1500/1000"><img src="images/gallery/08.jpg" srcset="images/gallery/08-m.jpg 900w, images/gallery/08.jpg 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén junto a su Kalex Moto2 en la recta" loading="lazy" draggable="false"></div><figcaption><b>La Kalex del #71</b><span>SF Racing · 2026</span></figcaption></figure>
   </div>
   <div class="wrap"><div class="reel-bar"><i id="reelBar"></i></div></div>
 </section>
@@ -1036,7 +1035,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
 </div></section>
 
 <section id="contacto"><div class="wrap">
-  <div class="head rv"><span class="kick">Contacto</span><h2 class="cond">Corramos juntos</h2><p>Para colaboraciones, patrocinios y prensa, escríbenos o síguenos en redes.</p></div>
+  <div class="head rv"><span class="kick">Contacto</span><h2 class="cond">Hagámoslo juntos</h2><p>Para colaboraciones, patrocinios y prensa, escríbenos o síguenos en redes.</p></div>
   <div class="contact">
     <div class="links rv">
       <a class="soc" href="https://www.instagram.com/71rubenromero" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.9.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.9.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.9-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.9-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg></span><span class="tx"><b>Instagram</b><small>@71rubenromero</small></span><span class="ar">→</span></a>
@@ -1055,7 +1054,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
 
 <footer>
   <div class="wrap fcta">
-    <div><small>Temporada 2027</small><h3 class="cond">El próximo paso <em>se corre juntos</em></h3></div>
+    <div><small>Temporada 2027</small><h3 class="cond">El próximo paso, <em>hagámoslo juntos</em></h3></div>
     <div class="fcta-b"><a class="btn" href="#patrocinadores"><span>Ser patrocinador</span><span>→</span></a><a class="btn ghost" href="#contacto"><span>Escríbenos</span></a></div>
   </div>
   <div class="wrap fgrid">
