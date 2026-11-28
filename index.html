@@ -258,13 +258,13 @@ details p{margin-top:10px}
 .s-year{font-size:clamp(5rem,11vw,9.5rem);color:var(--red);line-height:.78}
 .s-title h3{font-size:clamp(1.9rem,3.6vw,3rem);margin:12px 0 12px}
 .s-title .meta{display:flex;gap:10px;flex-wrap:wrap}
-.s-media{position:relative;height:clamp(320px,44vw,600px);--a:64%;--b:56%;--g:1.3%;isolation:isolate}
+.s-media{position:relative;aspect-ratio:var(--ar,1.9);--a:64%;--b:56%;--g:1.3%;isolation:isolate}
 .s-media figure{position:absolute;inset:0;margin:0;overflow:hidden;background:#0d0d0d}
-.s-media img{position:absolute;top:0;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.8s var(--ease)}
+.s-media img{position:absolute;top:0;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 1.8s var(--ease)}
 .s-main{clip-path:polygon(0 0,var(--a) 0,var(--b) 100%,0 100%)}
 .s-main img{left:0;width:var(--a)}
 .s-side{clip-path:polygon(calc(var(--a) + var(--g)) 0,100% 0,100% 100%,calc(var(--b) + var(--g)) 100%)}
-.s-side img{left:var(--b);width:calc(100% - var(--b));object-position:center 25%}
+.s-side img{left:var(--b);width:calc(100% - var(--b));object-position:center 20%}
 .s-media::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,var(--red2),var(--red) 60%,#7a0300);clip-path:polygon(var(--a) 0,calc(var(--a) + var(--g)) 0,calc(var(--b) + var(--g)) 100%,var(--b) 100%)}
 .s-media figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.75))}
 .season.flip .s-main{clip-path:polygon(calc(100% - var(--a)) 0,100% 0,100% 100%,calc(100% - var(--b)) 100%)}
@@ -273,8 +273,8 @@ details p{margin-top:10px}
 .season.flip .s-side img{left:0;width:calc(100% - var(--b))}
 .season.flip .s-media::before{clip-path:polygon(calc(100% - var(--a) - var(--g)) 0,calc(100% - var(--a)) 0,calc(100% - var(--b)) 100%,calc(100% - var(--b) - var(--g)) 100%)}
 .s-media .rv{transform:none;transition:opacity 1s var(--ease)}
-.s-media .rv.in img{transform:scale(1)}
-.s-media figure:hover img{transform:scale(1.035)}
+.s-media .rv.in img{transform:none}
+.s-media figure:hover img{transform:scale(1.02)}
 .s-media figcaption{position:absolute;z-index:3;bottom:clamp(14px,2vw,24px);left:clamp(16px,2.4vw,30px);max-width:calc(var(--b) - 60px);font:800 .8rem/1.3 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .s-media figcaption::before{content:"";display:inline-block;width:22px;height:3px;background:var(--red);transform:skewX(-30deg);margin-right:10px;vertical-align:middle}
 .s-side figcaption{left:auto;right:clamp(16px,2.4vw,30px);max-width:calc(100% - var(--a) - 50px);text-align:right}
@@ -304,14 +304,15 @@ details p{margin-top:10px}
 .s-card .stats span{font-size:.75rem;letter-spacing:.16em}
 @media(max-width:860px){
   .s-head{grid-template-columns:1fr}
-  .s-media{height:clamp(260px,66vw,480px);--a:63%;--b:53%;--g:1.6%}
+  .s-media{--g:1.8%}
   .s-body{grid-template-columns:minmax(0,1fr)}
   .season.flip .s-copy{order:0}
   .season .yr{top:2%;transform:none;font-size:9rem}
 }
 @media(max-width:520px){
-  .s-media{height:clamp(250px,86vw,380px);--a:62%;--b:49%;--g:2.2%}
+  .s-media{--g:2.4%;aspect-ratio:calc(var(--ar) * .78)}
   .s-media figcaption{font-size:.75rem;letter-spacing:.14em;bottom:12px;left:12px}
+  .s-media .s-no{font-size:.8rem;padding:5px 9px 4px;top:10px;left:10px}.season.flip .s-media .s-no{right:10px}
   .s-side figcaption,.season.flip .s-main figcaption{right:12px;left:auto}
   .season.flip .s-side figcaption{left:12px}
   .s-media figcaption::before{display:block;margin:0 0 6px}
@@ -826,9 +827,9 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
         <div class="s-year cond rv">2026</div>
         <div class="s-title rv d1"><span class="tag rv"><span>Moto2 European Championship</span></span><h3 class="cond rv d1">Debut en Moto2</h3><div class="meta rv d2"><span class="tag o"><span>SF Racing</span></span><span class="tag o"><span>Kalex</span></span><span class="tag y"><span>Mejor fin de semana · Aragón</span></span></div></div>
       </header>
-      <div class="s-media">
+      <div class="s-media" style="--ar:1.5;--a:52%;--b:44%">
         <span class="s-no" aria-hidden="true">#71 · Moto2</span>
-        <figure class="s-main rv"><img src="images/temporadas/2026-main.jpg?v=6" srcset="images/temporadas/2026-main-m.jpg?v=6 900w, images/temporadas/2026-main.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero a fondo con la Kalex Moto2 del SF Racing" loading="lazy"><figcaption>En pista · Moto2 2026</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2026-main.jpg?v=8" srcset="images/temporadas/2026-main-m.jpg?v=8 900w, images/temporadas/2026-main.jpg?v=8 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero a fondo con la Kalex Moto2 del SF Racing" loading="lazy"><figcaption>En pista · Moto2 2026</figcaption></figure>
         <figure class="s-side rv d2"><img src="images/temporadas/2026-side.jpg?v=7" srcset="images/temporadas/2026-side-m.jpg?v=7 900w, images/temporadas/2026-side.jpg?v=7 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero concentrado en la parrilla de salida con el SF Racing" loading="lazy"><figcaption>Parrilla · Concentración</figcaption></figure>
       </div>
       <div class="s-body">
@@ -844,10 +845,10 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
         <div class="s-year cond rv">2025</div>
         <div class="s-title rv d1"><span class="tag rv"><span>Stock European Championship</span></span><h3 class="cond rv d1">De vuelta al podio</h3><div class="meta rv d2"><span class="tag o"><span>Face Racing → SF Racing</span></span><span class="tag o"><span>Yamaha</span></span><span class="tag y"><span>2º · MotorLand Aragón</span></span></div></div>
       </header>
-      <div class="s-media">
+      <div class="s-media" style="--ar:1.4;--a:52%;--b:44%">
         <span class="s-no" aria-hidden="true">#71 · Stock</span>
-        <figure class="s-main rv"><img src="images/temporadas/2025-main.jpg?v=6" srcset="images/temporadas/2025-main-m.jpg?v=6 900w, images/temporadas/2025-main.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en curva con la Yamaha del SF Racing en 2025" loading="lazy"><figcaption>En pista · Stock 2025</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2025-side.jpg?v=6" srcset="images/temporadas/2025-side-m.jpg?v=6 900w, images/temporadas/2025-side.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2025" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
+        <figure class="s-main rv"><img src="images/temporadas/2025-main.jpg?v=8" srcset="images/temporadas/2025-main-m.jpg?v=8 900w, images/temporadas/2025-main.jpg?v=8 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en curva con la Yamaha del SF Racing en 2025" loading="lazy"><figcaption>En pista · Stock 2025</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2025-side.jpg?v=8" srcset="images/temporadas/2025-side-m.jpg?v=8 900w, images/temporadas/2025-side.jpg?v=8 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra su segundo puesto en MotorLand Aragón en 2025" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
       </div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead"><em>Segundo en Aragón,</em> en un doblete del SF Racing.</p><p>Arranca la temporada con Face Racing y, tras las dos primeras carreras, pasa al SF Racing. Ahí se reencuentra consigo mismo: segundo en MotorLand Aragón en un doblete del equipo, y desde entonces siempre entre los ocho primeros, con un 5º en Valencia para cerrar el año.</p></div>
@@ -862,10 +863,10 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
         <div class="s-year cond rv">2024</div>
         <div class="s-title rv d1"><span class="tag rv"><span>Stock European Championship</span></span><h3 class="cond rv d1">Rookie con pole y podio</h3><div class="meta rv d2"><span class="tag o"><span>Face Racing</span></span><span class="tag o"><span>Yamaha</span></span><span class="tag y"><span>Pole + 2º · Aragón</span></span></div></div>
       </header>
-      <div class="s-media">
+      <div class="s-media" style="--ar:1.95;--a:64%;--b:56%">
         <span class="s-no" aria-hidden="true">#71 · Stock</span>
         <figure class="s-main rv"><img src="images/temporadas/2024-main.jpg?v=6" srcset="images/temporadas/2024-main-m.jpg?v=6 900w, images/temporadas/2024-main.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero rodando bajo la lluvia en MotorLand Aragón en 2024" loading="lazy"><figcaption>Pole bajo la lluvia · Aragón</figcaption></figure>
-        <figure class="s-side rv d2"><img src="images/temporadas/2024-side.jpg?v=6" srcset="images/temporadas/2024-side-m.jpg?v=6 900w, images/temporadas/2024-side.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra con champán su segundo puesto en MotorLand Aragón en 2024" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
+        <figure class="s-side rv d2"><img src="images/temporadas/2024-side.jpg?v=8" srcset="images/temporadas/2024-side-m.jpg?v=8 900w, images/temporadas/2024-side.jpg?v=8 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra con champán su segundo puesto en MotorLand Aragón en 2024" loading="lazy"><figcaption>Podio · 2º Aragón</figcaption></figure>
       </div>
       <div class="s-body">
         <div class="s-copy rv"><p class="s-lead"><em>Primera pole y primer podio</em> europeo, con 16 años.</p><p>Rookie de 16 años en el Campeonato de Europa de Stock con Face Racing. Crece carrera a carrera hasta MotorLand Aragón, en octubre: primera pole de su carrera con la pista mojada y segundo puesto en carrera, su primer podio europeo.</p></div>
@@ -880,7 +881,7 @@ footer .btn{padding:13px 22px;font-size:.95rem;max-width:100%}
         <div class="s-year cond rv">2023</div>
         <div class="s-title rv d1"><span class="tag rv"><span>Campeonato de España · ESBK Superstock 600</span></span><h3 class="cond rv d1">Salto a Stock 600</h3><div class="meta rv d2"><span class="tag o"><span>Ilusión Racing</span></span><span class="tag o"><span>Yamaha #17</span></span><span class="tag y"><span>3 podios</span></span></div></div>
       </header>
-      <div class="s-media">
+      <div class="s-media" style="--ar:1.95;--a:64%;--b:56%">
         <span class="s-no" aria-hidden="true">#17 · Stock 600</span>
         <figure class="s-main rv"><img src="images/temporadas/2023-main.jpg?v=6" srcset="images/temporadas/2023-main-m.jpg?v=6 900w, images/temporadas/2023-main.jpg?v=6 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero en plena inclinación en el ESBK Superstock 600 en 2023" loading="lazy"><figcaption>En pista · ESBK 2023</figcaption></figure>
         <figure class="s-side rv d2"><img src="images/temporadas/2023-side.jpg?v=3" srcset="images/temporadas/2023-side-m.jpg?v=3 900w, images/temporadas/2023-side.jpg?v=3 1800w" sizes="(max-width:860px) 100vw, 66vw" alt="Rubén Romero celebra con champán en el podio del ESBK 2023" loading="lazy"><figcaption>Podio · ESBK 2023</figcaption></figure>
